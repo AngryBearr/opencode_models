@@ -1,330 +1,295 @@
 {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "ref": "Config",
   "type": "object",
   "properties": {
     "$schema": {
-      "type": "string",
-      "description": "JSON schema reference for configuration validation"
+      "description": "JSON schema reference for configuration validation",
+      "type": "string"
     },
     "theme": {
-      "type": "string",
-      "description": "Theme name to use for the interface"
+      "description": "Theme name to use for the interface",
+      "type": "string"
     },
     "keybinds": {
+      "description": "Custom keybind configurations",
+      "ref": "KeybindsConfig",
       "type": "object",
       "properties": {
         "leader": {
-          "type": "string",
-          "default": "ctrl+x",
           "description": "Leader key for keybind combinations\n\ndefault: `ctrl+x`",
+          "default": "ctrl+x",
+          "type": "string",
           "examples": ["ctrl+x"]
         },
-        "app_help": {
-          "type": "string",
-          "default": "<leader>h",
-          "description": "Show help dialog\n\ndefault: `<leader>h`",
-          "examples": ["<leader>h"]
-        },
         "app_exit": {
+          "description": "Exit the application\n\ndefault: `ctrl+c,ctrl+d,<leader>q`",
+          "default": "ctrl+c,ctrl+d,<leader>q",
           "type": "string",
-          "default": "ctrl+c,<leader>q",
-          "description": "Exit the application\n\ndefault: `ctrl+c,<leader>q`",
-          "examples": ["ctrl+c,<leader>q"]
+          "examples": ["ctrl+c,ctrl+d,<leader>q"]
         },
         "editor_open": {
-          "type": "string",
-          "default": "<leader>e",
           "description": "Open external editor\n\ndefault: `<leader>e`",
+          "default": "<leader>e",
+          "type": "string",
           "examples": ["<leader>e"]
         },
         "theme_list": {
-          "type": "string",
-          "default": "<leader>t",
           "description": "List available themes\n\ndefault: `<leader>t`",
+          "default": "<leader>t",
+          "type": "string",
           "examples": ["<leader>t"]
         },
-        "project_init": {
-          "type": "string",
-          "default": "<leader>i",
-          "description": "Create/update AGENTS.md\n\ndefault: `<leader>i`",
-          "examples": ["<leader>i"]
-        },
-        "tool_details": {
-          "type": "string",
-          "default": "<leader>d",
-          "description": "Toggle tool details\n\ndefault: `<leader>d`",
-          "examples": ["<leader>d"]
-        },
-        "thinking_blocks": {
-          "type": "string",
+        "sidebar_toggle": {
+          "description": "Toggle sidebar\n\ndefault: `<leader>b`",
           "default": "<leader>b",
-          "description": "Toggle thinking blocks\n\ndefault: `<leader>b`",
+          "type": "string",
           "examples": ["<leader>b"]
         },
-        "session_export": {
+        "status_view": {
+          "description": "View status\n\ndefault: `<leader>s`",
+          "default": "<leader>s",
           "type": "string",
-          "default": "<leader>x",
+          "examples": ["<leader>s"]
+        },
+        "session_export": {
           "description": "Export session to editor\n\ndefault: `<leader>x`",
+          "default": "<leader>x",
+          "type": "string",
           "examples": ["<leader>x"]
         },
         "session_new": {
-          "type": "string",
-          "default": "<leader>n",
           "description": "Create a new session\n\ndefault: `<leader>n`",
+          "default": "<leader>n",
+          "type": "string",
           "examples": ["<leader>n"]
         },
         "session_list": {
-          "type": "string",
-          "default": "<leader>l",
           "description": "List all sessions\n\ndefault: `<leader>l`",
+          "default": "<leader>l",
+          "type": "string",
           "examples": ["<leader>l"]
         },
         "session_timeline": {
-          "type": "string",
-          "default": "<leader>g",
           "description": "Show session timeline\n\ndefault: `<leader>g`",
+          "default": "<leader>g",
+          "type": "string",
           "examples": ["<leader>g"]
         },
         "session_share": {
+          "description": "Share current session\n\ndefault: `none`",
+          "default": "none",
           "type": "string",
-          "default": "<leader>s",
-          "description": "Share current session\n\ndefault: `<leader>s`",
-          "examples": ["<leader>s"]
+          "examples": ["none"]
         },
         "session_unshare": {
-          "type": "string",
-          "default": "none",
           "description": "Unshare current session\n\ndefault: `none`",
+          "default": "none",
+          "type": "string",
           "examples": ["none"]
         },
         "session_interrupt": {
+          "description": "Interrupt current session\n\ndefault: `escape`",
+          "default": "escape",
           "type": "string",
-          "default": "esc",
-          "description": "Interrupt current session\n\ndefault: `esc`",
-          "examples": ["esc"]
+          "examples": ["escape"]
         },
         "session_compact": {
-          "type": "string",
-          "default": "<leader>c",
           "description": "Compact the session\n\ndefault: `<leader>c`",
+          "default": "<leader>c",
+          "type": "string",
           "examples": ["<leader>c"]
         },
-        "session_child_cycle": {
-          "type": "string",
-          "default": "ctrl+right",
-          "description": "Cycle to next child session\n\ndefault: `ctrl+right`",
-          "examples": ["ctrl+right"]
-        },
-        "session_child_cycle_reverse": {
-          "type": "string",
-          "default": "ctrl+left",
-          "description": "Cycle to previous child session\n\ndefault: `ctrl+left`",
-          "examples": ["ctrl+left"]
-        },
         "messages_page_up": {
+          "description": "Scroll messages up by one page\n\ndefault: `pageup`",
+          "default": "pageup",
           "type": "string",
-          "default": "pgup",
-          "description": "Scroll messages up by one page\n\ndefault: `pgup`",
-          "examples": ["pgup"]
+          "examples": ["pageup"]
         },
         "messages_page_down": {
+          "description": "Scroll messages down by one page\n\ndefault: `pagedown`",
+          "default": "pagedown",
           "type": "string",
-          "default": "pgdown",
-          "description": "Scroll messages down by one page\n\ndefault: `pgdown`",
-          "examples": ["pgdown"]
+          "examples": ["pagedown"]
         },
         "messages_half_page_up": {
-          "type": "string",
-          "default": "ctrl+alt+u",
           "description": "Scroll messages up by half page\n\ndefault: `ctrl+alt+u`",
+          "default": "ctrl+alt+u",
+          "type": "string",
           "examples": ["ctrl+alt+u"]
         },
         "messages_half_page_down": {
-          "type": "string",
-          "default": "ctrl+alt+d",
           "description": "Scroll messages down by half page\n\ndefault: `ctrl+alt+d`",
+          "default": "ctrl+alt+d",
+          "type": "string",
           "examples": ["ctrl+alt+d"]
         },
         "messages_first": {
+          "description": "Navigate to first message\n\ndefault: `ctrl+g,home`",
+          "default": "ctrl+g,home",
           "type": "string",
-          "default": "ctrl+g",
-          "description": "Navigate to first message\n\ndefault: `ctrl+g`",
-          "examples": ["ctrl+g"]
+          "examples": ["ctrl+g,home"]
         },
         "messages_last": {
+          "description": "Navigate to last message\n\ndefault: `ctrl+alt+g,end`",
+          "default": "ctrl+alt+g,end",
           "type": "string",
-          "default": "ctrl+alt+g",
-          "description": "Navigate to last message\n\ndefault: `ctrl+alt+g`",
-          "examples": ["ctrl+alt+g"]
+          "examples": ["ctrl+alt+g,end"]
         },
         "messages_copy": {
-          "type": "string",
-          "default": "<leader>y",
           "description": "Copy message\n\ndefault: `<leader>y`",
+          "default": "<leader>y",
+          "type": "string",
           "examples": ["<leader>y"]
         },
         "messages_undo": {
-          "type": "string",
-          "default": "<leader>u",
           "description": "Undo message\n\ndefault: `<leader>u`",
+          "default": "<leader>u",
+          "type": "string",
           "examples": ["<leader>u"]
         },
         "messages_redo": {
-          "type": "string",
-          "default": "<leader>r",
           "description": "Redo message\n\ndefault: `<leader>r`",
+          "default": "<leader>r",
+          "type": "string",
           "examples": ["<leader>r"]
         },
-        "model_list": {
+        "messages_toggle_conceal": {
+          "description": "Toggle code block concealment in messages\n\ndefault: `<leader>h`",
+          "default": "<leader>h",
           "type": "string",
-          "default": "<leader>m",
+          "examples": ["<leader>h"]
+        },
+        "model_list": {
           "description": "List available models\n\ndefault: `<leader>m`",
+          "default": "<leader>m",
+          "type": "string",
           "examples": ["<leader>m"]
         },
         "model_cycle_recent": {
-          "type": "string",
+          "description": "Next recently used model\n\ndefault: `f2`",
           "default": "f2",
-          "description": "Next recent model\n\ndefault: `f2`",
+          "type": "string",
           "examples": ["f2"]
         },
         "model_cycle_recent_reverse": {
-          "type": "string",
+          "description": "Previous recently used model\n\ndefault: `shift+f2`",
           "default": "shift+f2",
-          "description": "Previous recent model\n\ndefault: `shift+f2`",
+          "type": "string",
           "examples": ["shift+f2"]
         },
-        "agent_list": {
+        "command_list": {
+          "description": "List available commands\n\ndefault: `ctrl+p`",
+          "default": "ctrl+p",
           "type": "string",
-          "default": "<leader>a",
+          "examples": ["ctrl+p"]
+        },
+        "agent_list": {
           "description": "List agents\n\ndefault: `<leader>a`",
+          "default": "<leader>a",
+          "type": "string",
           "examples": ["<leader>a"]
         },
         "agent_cycle": {
-          "type": "string",
-          "default": "tab",
           "description": "Next agent\n\ndefault: `tab`",
+          "default": "tab",
+          "type": "string",
           "examples": ["tab"]
         },
         "agent_cycle_reverse": {
-          "type": "string",
-          "default": "shift+tab",
           "description": "Previous agent\n\ndefault: `shift+tab`",
+          "default": "shift+tab",
+          "type": "string",
           "examples": ["shift+tab"]
         },
         "input_clear": {
-          "type": "string",
-          "default": "ctrl+c",
           "description": "Clear input field\n\ndefault: `ctrl+c`",
+          "default": "ctrl+c",
+          "type": "string",
           "examples": ["ctrl+c"]
         },
-        "input_paste": {
+        "input_forward_delete": {
+          "description": "Forward delete\n\ndefault: `ctrl+d`",
+          "default": "ctrl+d",
           "type": "string",
-          "default": "ctrl+v",
+          "examples": ["ctrl+d"]
+        },
+        "input_paste": {
           "description": "Paste from clipboard\n\ndefault: `ctrl+v`",
+          "default": "ctrl+v",
+          "type": "string",
           "examples": ["ctrl+v"]
         },
         "input_submit": {
+          "description": "Submit input\n\ndefault: `return`",
+          "default": "return",
           "type": "string",
-          "default": "enter",
-          "description": "Submit input\n\ndefault: `enter`",
-          "examples": ["enter"]
+          "examples": ["return"]
         },
         "input_newline": {
+          "description": "Insert newline in input\n\ndefault: `shift+return,ctrl+j`",
+          "default": "shift+return,ctrl+j",
           "type": "string",
-          "default": "shift+enter,ctrl+j",
-          "description": "Insert newline in input\n\ndefault: `shift+enter,ctrl+j`",
-          "examples": ["shift+enter,ctrl+j"]
+          "examples": ["shift+return,ctrl+j"]
         },
-        "switch_mode": {
+        "history_previous": {
+          "description": "Previous history item\n\ndefault: `up`",
+          "default": "up",
           "type": "string",
-          "default": "none",
-          "description": "@deprecated use agent_cycle. Next mode\n\ndefault: `none`",
-          "examples": ["none"]
+          "examples": ["up"]
         },
-        "switch_mode_reverse": {
+        "history_next": {
+          "description": "Next history item\n\ndefault: `down`",
+          "default": "down",
           "type": "string",
-          "default": "none",
-          "description": "@deprecated use agent_cycle_reverse. Previous mode\n\ndefault: `none`",
-          "examples": ["none"]
+          "examples": ["down"]
         },
-        "switch_agent": {
+        "session_child_cycle": {
+          "description": "Next child session\n\ndefault: `ctrl+right`",
+          "default": "ctrl+right",
           "type": "string",
-          "default": "tab",
-          "description": "@deprecated use agent_cycle. Next agent\n\ndefault: `tab`",
-          "examples": ["tab"]
+          "examples": ["ctrl+right"]
         },
-        "switch_agent_reverse": {
+        "session_child_cycle_reverse": {
+          "description": "Previous child session\n\ndefault: `ctrl+left`",
+          "default": "ctrl+left",
           "type": "string",
-          "default": "shift+tab",
-          "description": "@deprecated use agent_cycle_reverse. Previous agent\n\ndefault: `shift+tab`",
-          "examples": ["shift+tab"]
-        },
-        "file_list": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Currently not available. List files\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "file_close": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Close file\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "file_search": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Search file\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "file_diff_toggle": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Split/unified diff\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "messages_previous": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Navigate to previous message\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "messages_next": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Navigate to next message\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "messages_layout_toggle": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated Toggle layout\n\ndefault: `none`",
-          "examples": ["none"]
-        },
-        "messages_revert": {
-          "type": "string",
-          "default": "none",
-          "description": "@deprecated use messages_undo. Revert message\n\ndefault: `none`",
-          "examples": ["none"]
+          "examples": ["ctrl+left"]
         }
       },
-      "additionalProperties": false,
-      "description": "Custom keybind configurations"
+      "additionalProperties": false
     },
     "tui": {
+      "description": "TUI specific settings",
       "type": "object",
       "properties": {
         "scroll_speed": {
+          "description": "TUI scroll speed",
+          "default": 1,
           "type": "number",
-          "minimum": 1,
-          "default": 2,
-          "description": "TUI scroll speed"
+          "minimum": 1
+        },
+        "scroll_acceleration": {
+          "description": "Scroll acceleration settings",
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "description": "Enable scroll acceleration",
+              "type": "boolean"
+            }
+          },
+          "required": ["enabled"],
+          "additionalProperties": false
         }
       },
-      "additionalProperties": false,
-      "description": "TUI specific settings"
+      "additionalProperties": false
     },
     "command": {
+      "description": "Command configuration, see https://opencode.ai/docs/commands",
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "type": "object",
         "properties": {
@@ -339,12 +304,26 @@
           },
           "model": {
             "type": "string"
+          },
+          "subtask": {
+            "type": "boolean"
           }
         },
         "required": ["template"],
         "additionalProperties": false
+      }
+    },
+    "watcher": {
+      "type": "object",
+      "properties": {
+        "ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       },
-      "description": "Command configuration, see https://opencode.ai/docs/commands"
+      "additionalProperties": false
     },
     "plugin": {
       "type": "array",
@@ -356,41 +335,43 @@
       "type": "boolean"
     },
     "share": {
+      "description": "Control sharing behavior:'manual' allows manual sharing via commands, 'auto' enables automatic sharing, 'disabled' disables all sharing",
       "type": "string",
-      "enum": ["manual", "auto", "disabled"],
-      "description": "Control sharing behavior:'manual' allows manual sharing via commands, 'auto' enables automatic sharing, 'disabled' disables all sharing"
+      "enum": ["manual", "auto", "disabled"]
     },
     "autoshare": {
-      "type": "boolean",
-      "description": "@deprecated Use 'share' field instead. Share newly created sessions automatically"
+      "description": "@deprecated Use 'share' field instead. Share newly created sessions automatically",
+      "type": "boolean"
     },
     "autoupdate": {
-      "type": "boolean",
-      "description": "Automatically update to the latest version"
+      "description": "Automatically update to the latest version",
+      "type": "boolean"
     },
     "disabled_providers": {
+      "description": "Disable providers that are loaded automatically",
       "type": "array",
       "items": {
         "type": "string"
-      },
-      "description": "Disable providers that are loaded automatically"
+      }
     },
     "model": {
-      "type": "string",
-      "description": "Model to use in the format of provider/model, eg anthropic/claude-2"
+      "description": "Model to use in the format of provider/model, eg anthropic/claude-2",
+      "type": "string"
     },
     "small_model": {
-      "type": "string",
-      "description": "Small model to use for tasks like title generation in the format of provider/model"
+      "description": "Small model to use for tasks like title generation in the format of provider/model",
+      "type": "string"
     },
     "username": {
-      "type": "string",
-      "description": "Custom username to display in conversations instead of system username"
+      "description": "Custom username to display in conversations instead of system username",
+      "type": "string"
     },
     "mode": {
+      "description": "@deprecated Use `agent` field instead.",
       "type": "object",
       "properties": {
         "build": {
+          "ref": "AgentConfig",
           "type": "object",
           "properties": {
             "model": {
@@ -407,6 +388,9 @@
             },
             "tools": {
               "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
               "additionalProperties": {
                 "type": "boolean"
               }
@@ -415,35 +399,138 @@
               "type": "boolean"
             },
             "description": {
-              "type": "string",
-              "description": "Description of when to use the agent"
+              "description": "Description of when to use the agent",
+              "type": "string"
             },
             "mode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "subagent"
+                },
+                {
+                  "type": "string",
+                  "const": "primary"
+                },
+                {
+                  "type": "string",
+                  "const": "all"
+                }
+              ]
+            },
+            "color": {
+              "description": "Hex color code for the agent (e.g., #FF5733)",
               "type": "string",
-              "enum": ["subagent", "primary", "all"]
+              "pattern": "^#[0-9a-fA-F]{6}$"
             },
             "permission": {
               "type": "object",
               "properties": {
                 "edit": {
-                  "type": "string",
-                  "enum": ["ask", "allow", "deny"]
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
                 },
                 "bash": {
                   "anyOf": [
                     {
-                      "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
                     },
                     {
                       "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
                       "additionalProperties": {
-                        "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "ask"
+                          },
+                          {
+                            "type": "string",
+                            "const": "allow"
+                          },
+                          {
+                            "type": "string",
+                            "const": "deny"
+                          }
+                        ]
                       }
                     }
                   ]
                 },
                 "webfetch": {
-                  "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "doom_loop": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "external_directory": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
                 }
               },
               "additionalProperties": false
@@ -452,34 +539,1027 @@
           "additionalProperties": {}
         },
         "plan": {
-          "$ref": "#/properties/mode/properties/build"
+          "ref": "AgentConfig",
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "top_p": {
+              "type": "number"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "disable": {
+              "type": "boolean"
+            },
+            "description": {
+              "description": "Description of when to use the agent",
+              "type": "string"
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "subagent"
+                },
+                {
+                  "type": "string",
+                  "const": "primary"
+                },
+                {
+                  "type": "string",
+                  "const": "all"
+                }
+              ]
+            },
+            "color": {
+              "description": "Hex color code for the agent (e.g., #FF5733)",
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "permission": {
+              "type": "object",
+              "properties": {
+                "edit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "bash": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "ask"
+                          },
+                          {
+                            "type": "string",
+                            "const": "allow"
+                          },
+                          {
+                            "type": "string",
+                            "const": "deny"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "webfetch": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "doom_loop": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "external_directory": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {}
         }
       },
       "additionalProperties": {
-        "$ref": "#/properties/mode/properties/build"
-      },
-      "description": "@deprecated Use `agent` field instead."
+        "ref": "AgentConfig",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "temperature": {
+            "type": "number"
+          },
+          "top_p": {
+            "type": "number"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "disable": {
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of when to use the agent",
+            "type": "string"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "subagent"
+              },
+              {
+                "type": "string",
+                "const": "primary"
+              },
+              {
+                "type": "string",
+                "const": "all"
+              }
+            ]
+          },
+          "color": {
+            "description": "Hex color code for the agent (e.g., #FF5733)",
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "permission": {
+            "type": "object",
+            "properties": {
+              "edit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              },
+              "bash": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "const": "ask"
+                      },
+                      {
+                        "type": "string",
+                        "const": "allow"
+                      },
+                      {
+                        "type": "string",
+                        "const": "deny"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "webfetch": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              },
+              "doom_loop": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              },
+              "external_directory": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": {}
+      }
     },
     "agent": {
+      "description": "Agent configuration, see https://opencode.ai/docs/agent",
       "type": "object",
       "properties": {
         "plan": {
-          "$ref": "#/properties/mode/properties/build"
+          "ref": "AgentConfig",
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "top_p": {
+              "type": "number"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "disable": {
+              "type": "boolean"
+            },
+            "description": {
+              "description": "Description of when to use the agent",
+              "type": "string"
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "subagent"
+                },
+                {
+                  "type": "string",
+                  "const": "primary"
+                },
+                {
+                  "type": "string",
+                  "const": "all"
+                }
+              ]
+            },
+            "color": {
+              "description": "Hex color code for the agent (e.g., #FF5733)",
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "permission": {
+              "type": "object",
+              "properties": {
+                "edit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "bash": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "ask"
+                          },
+                          {
+                            "type": "string",
+                            "const": "allow"
+                          },
+                          {
+                            "type": "string",
+                            "const": "deny"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "webfetch": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "doom_loop": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "external_directory": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {}
         },
         "build": {
-          "$ref": "#/properties/mode/properties/build"
+          "ref": "AgentConfig",
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "top_p": {
+              "type": "number"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "disable": {
+              "type": "boolean"
+            },
+            "description": {
+              "description": "Description of when to use the agent",
+              "type": "string"
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "subagent"
+                },
+                {
+                  "type": "string",
+                  "const": "primary"
+                },
+                {
+                  "type": "string",
+                  "const": "all"
+                }
+              ]
+            },
+            "color": {
+              "description": "Hex color code for the agent (e.g., #FF5733)",
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "permission": {
+              "type": "object",
+              "properties": {
+                "edit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "bash": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "ask"
+                          },
+                          {
+                            "type": "string",
+                            "const": "allow"
+                          },
+                          {
+                            "type": "string",
+                            "const": "deny"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "webfetch": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "doom_loop": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "external_directory": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {}
         },
         "general": {
-          "$ref": "#/properties/mode/properties/build"
+          "ref": "AgentConfig",
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "top_p": {
+              "type": "number"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "disable": {
+              "type": "boolean"
+            },
+            "description": {
+              "description": "Description of when to use the agent",
+              "type": "string"
+            },
+            "mode": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "subagent"
+                },
+                {
+                  "type": "string",
+                  "const": "primary"
+                },
+                {
+                  "type": "string",
+                  "const": "all"
+                }
+              ]
+            },
+            "color": {
+              "description": "Hex color code for the agent (e.g., #FF5733)",
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "permission": {
+              "type": "object",
+              "properties": {
+                "edit": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "bash": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "const": "ask"
+                          },
+                          {
+                            "type": "string",
+                            "const": "allow"
+                          },
+                          {
+                            "type": "string",
+                            "const": "deny"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                "webfetch": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "doom_loop": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                },
+                "external_directory": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "const": "ask"
+                    },
+                    {
+                      "type": "string",
+                      "const": "allow"
+                    },
+                    {
+                      "type": "string",
+                      "const": "deny"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {}
         }
       },
       "additionalProperties": {
-        "$ref": "#/properties/mode/properties/build"
-      },
-      "description": "Agent configuration, see https://opencode.ai/docs/agent"
+        "ref": "AgentConfig",
+        "type": "object",
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "temperature": {
+            "type": "number"
+          },
+          "top_p": {
+            "type": "number"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "tools": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "boolean"
+            }
+          },
+          "disable": {
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of when to use the agent",
+            "type": "string"
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "subagent"
+              },
+              {
+                "type": "string",
+                "const": "primary"
+              },
+              {
+                "type": "string",
+                "const": "all"
+              }
+            ]
+          },
+          "color": {
+            "description": "Hex color code for the agent (e.g., #FF5733)",
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "permission": {
+            "type": "object",
+            "properties": {
+              "edit": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              },
+              "bash": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "const": "ask"
+                      },
+                      {
+                        "type": "string",
+                        "const": "allow"
+                      },
+                      {
+                        "type": "string",
+                        "const": "deny"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "const": "ask"
+                        },
+                        {
+                          "type": "string",
+                          "const": "allow"
+                        },
+                        {
+                          "type": "string",
+                          "const": "deny"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              "webfetch": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              },
+              "doom_loop": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              },
+              "external_directory": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": {}
+      }
     },
     "provider": {
+      "description": "Custom provider configurations and model overrides",
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "type": "object",
         "properties": {
@@ -503,6 +1583,9 @@
           },
           "models": {
             "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
             "additionalProperties": {
               "type": "object",
               "properties": {
@@ -559,9 +1642,59 @@
                   "required": ["context", "output"],
                   "additionalProperties": false
                 },
+                "modalities": {
+                  "type": "object",
+                  "properties": {
+                    "input": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": ["text", "audio", "image", "video", "pdf"]
+                      }
+                    },
+                    "output": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": ["text", "audio", "image", "video", "pdf"]
+                      }
+                    }
+                  },
+                  "required": ["input", "output"],
+                  "additionalProperties": false
+                },
+                "experimental": {
+                  "type": "boolean"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["alpha", "beta", "deprecated"]
+                },
                 "options": {
                   "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
                   "additionalProperties": {}
+                },
+                "headers": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "provider": {
+                  "type": "object",
+                  "properties": {
+                    "npm": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["npm"],
+                  "additionalProperties": false
                 }
               },
               "additionalProperties": false
@@ -576,96 +1709,126 @@
               "baseURL": {
                 "type": "string"
               },
+              "enterpriseUrl": {
+                "description": "GitHub Enterprise URL for copilot authentication",
+                "type": "string"
+              },
               "timeout": {
+                "description": "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout.",
                 "anyOf": [
                   {
+                    "description": "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout.",
                     "type": "integer",
                     "exclusiveMinimum": 0,
-                    "description": "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout."
+                    "maximum": 9007199254740991
                   },
                   {
+                    "description": "Disable timeout for this provider entirely.",
                     "type": "boolean",
-                    "const": false,
-                    "description": "Disable timeout for this provider entirely."
+                    "const": false
                   }
-                ],
-                "description": "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout."
+                ]
               }
             },
             "additionalProperties": {}
           }
         },
         "additionalProperties": false
-      },
-      "description": "Custom provider configurations and model overrides"
+      }
     },
     "mcp": {
+      "description": "MCP (Model Context Protocol) server configurations",
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "anyOf": [
           {
+            "ref": "McpLocalConfig",
             "type": "object",
             "properties": {
               "type": {
+                "description": "Type of MCP server connection",
                 "type": "string",
-                "const": "local",
-                "description": "Type of MCP server connection"
+                "const": "local"
               },
               "command": {
+                "description": "Command and arguments to run the MCP server",
                 "type": "array",
                 "items": {
                   "type": "string"
-                },
-                "description": "Command and arguments to run the MCP server"
+                }
               },
               "environment": {
+                "description": "Environment variables to set when running the MCP server",
                 "type": "object",
-                "additionalProperties": {
+                "propertyNames": {
                   "type": "string"
                 },
-                "description": "Environment variables to set when running the MCP server"
+                "additionalProperties": {
+                  "type": "string"
+                }
               },
               "enabled": {
-                "type": "boolean",
-                "description": "Enable or disable the MCP server on startup"
+                "description": "Enable or disable the MCP server on startup",
+                "type": "boolean"
+              },
+              "timeout": {
+                "description": "Timeout in ms for fetching tools from the MCP server. Defaults to 5000 (5 seconds) if not specified.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": ["type", "command"],
             "additionalProperties": false
           },
           {
+            "ref": "McpRemoteConfig",
             "type": "object",
             "properties": {
               "type": {
+                "description": "Type of MCP server connection",
                 "type": "string",
-                "const": "remote",
-                "description": "Type of MCP server connection"
+                "const": "remote"
               },
               "url": {
-                "type": "string",
-                "description": "URL of the remote MCP server"
+                "description": "URL of the remote MCP server",
+                "type": "string"
               },
               "enabled": {
-                "type": "boolean",
-                "description": "Enable or disable the MCP server on startup"
+                "description": "Enable or disable the MCP server on startup",
+                "type": "boolean"
               },
               "headers": {
+                "description": "Headers to send with the request",
                 "type": "object",
-                "additionalProperties": {
+                "propertyNames": {
                   "type": "string"
                 },
-                "description": "Headers to send with the request"
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "timeout": {
+                "description": "Timeout in ms for fetching tools from the MCP server. Defaults to 5000 (5 seconds) if not specified.",
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 9007199254740991
               }
             },
             "required": ["type", "url"],
             "additionalProperties": false
           }
         ]
-      },
-      "description": "MCP (Model Context Protocol) server configurations"
+      }
     },
     "formatter": {
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "type": "object",
         "properties": {
@@ -680,6 +1843,9 @@
           },
           "environment": {
             "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
             "additionalProperties": {
               "type": "string"
             }
@@ -696,6 +1862,9 @@
     },
     "lsp": {
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "anyOf": [
           {
@@ -729,12 +1898,18 @@
               },
               "env": {
                 "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
                 "additionalProperties": {
                   "type": "string"
                 }
               },
               "initialization": {
                 "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
                 "additionalProperties": {}
               }
             },
@@ -745,44 +1920,135 @@
       }
     },
     "instructions": {
+      "description": "Additional instruction files or patterns to include",
       "type": "array",
       "items": {
         "type": "string"
-      },
-      "description": "Additional instruction files or patterns to include"
+      }
     },
     "layout": {
+      "description": "@deprecated Always uses stretch layout.",
+      "ref": "LayoutConfig",
       "type": "string",
-      "enum": ["auto", "stretch"],
-      "description": "@deprecated Always uses stretch layout."
+      "enum": ["auto", "stretch"]
     },
     "permission": {
       "type": "object",
       "properties": {
         "edit": {
-          "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "ask"
+            },
+            {
+              "type": "string",
+              "const": "allow"
+            },
+            {
+              "type": "string",
+              "const": "deny"
+            }
+          ]
         },
         "bash": {
           "anyOf": [
             {
-              "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "ask"
+                },
+                {
+                  "type": "string",
+                  "const": "allow"
+                },
+                {
+                  "type": "string",
+                  "const": "deny"
+                }
+              ]
             },
             {
               "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
               "additionalProperties": {
-                "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "const": "ask"
+                  },
+                  {
+                    "type": "string",
+                    "const": "allow"
+                  },
+                  {
+                    "type": "string",
+                    "const": "deny"
+                  }
+                ]
               }
             }
           ]
         },
         "webfetch": {
-          "$ref": "#/properties/mode/properties/build/properties/permission/properties/edit"
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "ask"
+            },
+            {
+              "type": "string",
+              "const": "allow"
+            },
+            {
+              "type": "string",
+              "const": "deny"
+            }
+          ]
+        },
+        "doom_loop": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "ask"
+            },
+            {
+              "type": "string",
+              "const": "allow"
+            },
+            {
+              "type": "string",
+              "const": "deny"
+            }
+          ]
+        },
+        "external_directory": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "ask"
+            },
+            {
+              "type": "string",
+              "const": "allow"
+            },
+            {
+              "type": "string",
+              "const": "deny"
+            }
+          ]
         }
       },
       "additionalProperties": false
     },
     "tools": {
       "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
       "additionalProperties": {
         "type": "boolean"
       }
@@ -795,6 +2061,9 @@
           "properties": {
             "file_edited": {
               "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
               "additionalProperties": {
                 "type": "array",
                 "items": {
@@ -808,6 +2077,9 @@
                     },
                     "environment": {
                       "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
                       "additionalProperties": {
                         "type": "string"
                       }
@@ -831,6 +2103,9 @@
                   },
                   "environment": {
                     "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
                     "additionalProperties": {
                       "type": "string"
                     }
@@ -842,13 +2117,19 @@
             }
           },
           "additionalProperties": false
+        },
+        "chatMaxRetries": {
+          "description": "Number of retries for chat completions on failure",
+          "type": "number"
+        },
+        "disable_paste_summary": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
     }
   },
   "additionalProperties": false,
-  "$schema": "http://json-schema.org/draft-07/schema#",
   "allowComments": true,
   "allowTrailingCommas": true
 }

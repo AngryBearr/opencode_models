@@ -1,6 +1,5 @@
 import json
 from datetime import datetime
-import re
 
 def transform_requesty_models(input_json_path, model_ids=None):
     """
@@ -23,7 +22,7 @@ def transform_requesty_models(input_json_path, model_ids=None):
         if isinstance(model_ids[0], dict):
             # New format: list of dicts with 'provider' and 'model' keys
             models = [model for model in models if any(
-                model.get('provider') == model_id.get('provider') and 
+                model.get('provider') == model_id.get('provider') and
                 model.get('model') == model_id.get('model')
                 for model_id in model_ids
             )]

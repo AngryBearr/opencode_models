@@ -16,46 +16,88 @@ def transform_models(input_json_path, model_ids=None):
     # Load input JSON
     with open(input_json_path, 'r', encoding='utf-8') as f:
         input_data = json.load(f)
-    
-    # Extract models from input data
-    models = input_data
+
+    # Extract models from input data (support both list and {"data": [...]})
+    if isinstance(input_data, dict):
+        models = input_data.get('data', [])
+    else:
+        models = input_data
     
     # Filter models if model_ids is provided
     if model_ids:
-        models = [model for model in models if model.get('slug') in model_ids]
-        print(models)
+        models = [
+            model
+            for model in models
+            if (model.get('id') or model.get('slug')) in model_ids
+        ]
     
     # Transform models
     output = {}
     for model in models:
-        # Extract model ID
-        original_id = model.get('slug', '')
-        # Get simple ID for the output dictionary key (remove provider prefix)
-        simple_id = original_id.split('/')[-1] if '/' in original_id else original_id
-        
-        # Extract name (remove provider prefix)
+        # Skip invalid or empty entries
+        if not isinstance(model, dict):
+            continue
+
+        # Extract model ID (prefer new "id", fallback to legacy "slug")
+        original_id = model.get('id') or model.get('slug', '')
+        if not original_id:
+            continue
+
+        # Use full provider/model id as dictionary key
+        simple_id = original_id
+
+        # Extract base name (remove provider prefix like "OpenAI: ")
         full_name = model.get('name', '')
-        name = re.sub(r'^.*?: ', '', full_name)
-        
+        base_name = re.sub(r'^.*?:\s*', '', full_name)
+        # Append OpenRouter marker
+        name = f"OR_{base_name}" if base_name else ''
+
         # Determine feature support based on supported parameters
-        supported_params = model.get('endpoint', {}).get('supported_parameters', [])
-        
-        # Extract creation date 
-        created_timestamp = model.get('created_at', '')
-        created_date = datetime.fromisoformat(created_timestamp).strftime('%Y-%m-%d')
-        
-        # Extract last update date 
-        updated_timestamp = model.get('updated_at', '')
-        updated_date = datetime.fromisoformat(updated_timestamp).strftime('%Y-%m-%d')
-        
-        # Determine modalities based on architecture
+        endpoint = model.get('endpoint', {})
+        supported_params = (
+            model.get('supported_parameters')
+            or endpoint.get('supported_parameters')
+            or []
+        )
+
+        # Extract creation date (support both ISO string and unix timestamp)
+        created_date = ''
+        created_timestamp = model.get('created_at')
+        if created_timestamp:
+            try:
+                created_date = datetime.fromisoformat(created_timestamp).strftime('%Y-%m-%d')
+            except ValueError:
+                created_date = ''
+        if not created_date:
+            created_unix = model.get('created')
+            if created_unix:
+                try:
+                    created_date = datetime.utcfromtimestamp(created_unix).strftime('%Y-%m-%d')
+                except (TypeError, ValueError, OSError):
+                    created_date = ''
+
+        # Extract last update date (fallback to creation date if missing)
+        updated_date = created_date
+        updated_timestamp = model.get('updated_at')
+        if updated_timestamp:
+            try:
+                updated_date = datetime.fromisoformat(updated_timestamp).strftime('%Y-%m-%d')
+            except ValueError:
+                updated_date = updated_date
+
+        # Determine modalities based on input_modalities (if provided)
+        input_modalities = (
+            model.get('input_modalities')
+            or endpoint.get('input_modalities')
+            or []
+        )
+
         modalities = {
             "input": ["text"],
-            "output": ["text"]
+            "output": ["text"],
         }
-        
-        # Add image input if model supports it
-        if "file" in model.get('input_modalities', []):
+
+        if "image" in input_modalities or "file" in input_modalities:
             modalities["input"].append("image")
         
         # Build the transformed model according to the new schema
@@ -64,19 +106,23 @@ def transform_models(input_json_path, model_ids=None):
             "name": name,
             "release_date": created_date,
             "last_updated": updated_date,
-            "attachment": "file" in model.get('input_modalities', []),
+            "attachment": "file" in input_modalities,
             "reasoning": "reasoning" in supported_params,
             "temperature": "temperature" in supported_params,
             "tool_call": "tools" in supported_params,
             "limit": {
-                "context": model.get('endpoint', {}).get('model', {}).get('context_length', 0) or model.get('context_length', 0),
-                "output": model.get('endpoint', {}).get('max_completion_tokens', 0) or 0
+                "context": (
+                    endpoint.get('model', {}).get('context_length')
+                    or model.get('context_length')
+                    or 0
+                ),
+                "output": endpoint.get('max_completion_tokens', 0) or 0
             },
             "modalities": modalities
         }
         
         # Add cost information if available (convert to per million tokens)
-        pricing = model.get('endpoint', {}).get('pricing', {})
+        pricing = model.get('pricing') or endpoint.get('pricing') or {}
         if pricing:
             # Convert per-token pricing to per-million tokens
             transformed_model["cost"] = {
