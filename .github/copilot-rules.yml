@@ -1,0 +1,301 @@
+# GitHub Copilot Rules for opencode_models
+# Правила GitHub Copilot для opencode_models
+#
+# This repository contains Python utilities for transforming model data from various
+# API providers (OpenRouter, Requesty) into the OpenCode configuration format.
+# Этот репозиторий содержит Python утилиты для преобразования данных моделей
+# от различных API провайдеров в формат конфигурации OpenCode.
+
+# ============================================================================
+# GENERAL PRINCIPLES / ОБЩИЕ ПРИНЦИПЫ
+# ============================================================================
+
+# Repository Purpose / Назначение репозитория:
+# - This is a model list transformer and utility project
+# - Transforms provider-specific model data to OpenCode schema format
+# - Supports OpenRouter, Requesty, and potentially other providers
+# - No external dependencies - uses only Python standard library
+
+# Core Guidelines / Основные правила:
+# - Keep code simple, readable, and maintainable
+# - Preserve existing functionality unless explicitly changing it
+# - Use only Python standard library - avoid adding external dependencies
+# - Follow existing code patterns and conventions in the repository
+# - Maintain compatibility with Python 3.7+
+
+# ============================================================================
+# PYTHON CODE STYLE / СТИЛЬ КОДА PYTHON
+# ============================================================================
+
+python_style:
+  # Formatting / Форматирование:
+  # - Use 4 spaces for indentation (consistent with existing code)
+  # - Keep lines reasonably short (prefer under 100 characters where practical)
+  # - Use double quotes for strings (match existing style)
+  # - Add blank lines to separate logical sections in functions
+  
+  # Naming Conventions / Соглашения об именовании:
+  # - snake_case for functions and variables (e.g., transform_models, model_ids)
+  # - PascalCase for class names (if any are added)
+  # - UPPER_CASE for constants
+  # - Descriptive names that clearly indicate purpose
+  
+  # Documentation / Документация:
+  # - Include docstrings for all public functions (follow existing format)
+  # - Document function parameters with types and descriptions
+  # - Document return values and their structure
+  # - Use inline comments sparingly, only for complex logic
+  # - Keep comments concise and relevant
+  
+  # Code Organization / Организация кода:
+  # - Import standard library modules at the top
+  # - Group related functionality together
+  # - Keep functions focused on a single responsibility
+  # - Use helper functions to avoid code duplication
+  # - Maintain the CLI interface pattern (argparse) for transformer scripts
+
+# ============================================================================
+# TRANSFORMER SCRIPTS / СКРИПТЫ ТРАНСФОРМАЦИИ
+# ============================================================================
+
+transformers:
+  # Architecture / Архитектура:
+  # - Each provider has two files: transformer module and execution script
+  # - Transformer modules (*_transformer.py): contain transform_models() and save_transformed_models()
+  # - Execution scripts (transform_*.py): configure and run transformations
+  
+  # Key Functions / Ключевые функции:
+  # - transform_models(input_json_path, model_ids=None) - main transformation logic
+  # - save_transformed_models(output_data, output_path) - save results to JSON
+  # - Support filtering by model_ids for selective transformations
+  
+  # Data Mapping / Маппинг данных:
+  # - Map provider fields to OpenCode schema fields accurately
+  # - Handle missing or optional fields gracefully
+  # - Convert pricing to per-million-token format when needed
+  # - Detect and map capabilities (vision, reasoning, tool calling, temperature)
+  # - Preserve all relevant metadata (dates, limits, modalities)
+  
+  # CLI Support / Поддержка CLI:
+  # - Use argparse for command-line interface
+  # - Support input_file, output_file, and optional --models arguments
+  # - Provide clear help messages
+  # - Print informative success/status messages
+
+# ============================================================================
+# JSON AND SCHEMA HANDLING / РАБОТА С JSON И СХЕМАМИ
+# ============================================================================
+
+json_handling:
+  # Reading/Writing / Чтение/Запись:
+  # - Always use UTF-8 encoding when reading/writing JSON files
+  # - Use indent=2 for JSON output (match existing style)
+  # - Use json.load() and json.dump() from standard library
+  
+  # Schema Compliance / Соответствие схеме:
+  # - All transformations must conform to open_code_config_schema.json
+  # - Required model fields: id, name, release_date, last_updated, attachment,
+  #   reasoning, temperature, tool_call, limit, modalities, cost, options
+  # - Validate that output structure matches the provider.models schema
+  # - Preserve exact field names and types as defined in the schema
+  
+  # Model List Files / Файлы списков моделей:
+  # - *_models_list.json: raw provider data (input files)
+  # - *_models_opencode_ready.json: transformed output files
+  # - nebius_models_list.json: additional provider data
+  # - Don't modify these JSON files unless explicitly requested
+  # - Keep JSON structure clean and well-formatted
+  
+  # Schema File / Файл схемы:
+  # - open_code_config_schema.json defines the target format
+  # - DO NOT modify the schema file without explicit approval
+  # - Reference the schema when implementing new transformers
+  # - Ensure new fields are optional or provide defaults
+
+# ============================================================================
+# SAFETY AND PRESERVATION / БЕЗОПАСНОСТЬ И СОХРАНЕНИЕ
+# ============================================================================
+
+safety_rules:
+  # Protected Files / Защищённые файлы:
+  # - LICENSE: NEVER modify - it defines project legal terms
+  # - open_code_config_schema.json: only modify with explicit permission
+  # - README.md: update only when adding significant new features
+  # - .gitignore: only modify if new artifacts need to be excluded
+  
+  # Data Integrity / Целостность данных:
+  # - Don't change JSON layouts unless explicitly requested
+  # - Preserve existing model data in *_models_list.json files
+  # - Maintain backward compatibility in transformer APIs
+  # - Don't remove or rename existing functions without strong justification
+  
+  # Testing Changes / Тестирование изменений:
+  # - Test transformers with actual input files before committing
+  # - Verify output conforms to the schema
+  # - Check that CLI arguments work correctly
+  # - Ensure example_usage.py still works if modified
+
+# ============================================================================
+# ADDING NEW PROVIDERS / ДОБАВЛЕНИЕ НОВЫХ ПРОВАЙДЕРОВ
+# ============================================================================
+
+new_providers:
+  # Implementation Steps / Шаги реализации:
+  # 1. Create <provider>_model_transformer.py module
+  # 2. Implement transform_models() function following existing patterns
+  # 3. Map provider-specific fields to OpenCode schema
+  # 4. Create transform_<provider>_models.py script
+  # 5. Add CLI support with argparse
+  # 6. Test with real provider data
+  # 7. Update README.md with usage instructions
+  
+  # Required Functions / Необходимые функции:
+  # - transform_models(input_json_path, model_ids=None)
+  # - save_transformed_models(output_data, output_path)
+  # - CLI interface with argparse (if __name__ == "__main__")
+  
+  # Mapping Considerations / Соображения по маппингу:
+  # - Study provider's API response format carefully
+  # - Map capabilities accurately (vision, reasoning, tools, temperature)
+  # - Convert pricing formats correctly (to per-million tokens)
+  # - Handle both required and optional schema fields
+  # - Provide sensible defaults for missing data
+  # - Preserve provider-specific information in "options" field if needed
+
+# ============================================================================
+# COLLABORATION AND WORKFLOW / СОВМЕСТНАЯ РАБОТА И ПРОЦЕСС
+# ============================================================================
+
+workflow:
+  # Version Control / Контроль версий:
+  # - Commit logical units of work separately
+  # - Write clear commit messages describing changes
+  # - Keep commits focused on single concerns
+  # - Don't commit __pycache__ or temporary files (.gitignore handles this)
+  
+  # Code Review / Обзор кода:
+  # - Self-review code before committing
+  # - Ensure new code follows existing patterns
+  # - Check that transformations produce correct output
+  # - Verify no external dependencies were added
+  
+  # Documentation Updates / Обновление документации:
+  # - Update README.md when adding new providers
+  # - Add usage examples for new features
+  # - Keep installation instructions current
+  # - Document any new CLI arguments or options
+
+# ============================================================================
+# TESTING AND QUALITY / ТЕСТИРОВАНИЕ И КАЧЕСТВО
+# ============================================================================
+
+quality:
+  # Manual Testing / Ручное тестирование:
+  # - Run transformer scripts to verify they work
+  # - Check output JSON is valid and well-formatted
+  # - Verify schema compliance of transformed models
+  # - Test CLI with different argument combinations
+  
+  # Code Quality / Качество кода:
+  # - Keep functions concise and focused
+  # - Avoid deep nesting (prefer early returns)
+  # - Handle errors gracefully (file not found, invalid JSON, etc.)
+  # - Print helpful error messages
+  # - Use descriptive variable names
+  
+  # No External Dependencies / Без внешних зависимостей:
+  # - Use only Python standard library
+  # - No pip requirements.txt needed
+  # - Avoid suggesting external packages unless absolutely critical
+  # - Keep the project lightweight and portable
+  
+  # Performance / Производительность:
+  # - Transformations should be fast (they process JSON in memory)
+  # - No need to optimize prematurely
+  # - Keep memory usage reasonable (standard JSON processing is fine)
+
+# ============================================================================
+# SPECIFIC CONVENTIONS / СПЕЦИФИЧНЫЕ СОГЛАШЕНИЯ
+# ============================================================================
+
+conventions:
+  # Date Formats / Форматы дат:
+  # - Use ISO 8601 format: "YYYY-MM-DD" for release_date and last_updated
+  # - Convert timestamps to dates using datetime.fromisoformat() or similar
+  # - Handle missing dates with sensible defaults or current date
+  
+  # Pricing / Ценообразование:
+  # - Always convert to per-million tokens in the output
+  # - Round to 6 decimal places: round(float(price) * 1000000, 6)
+  # - Include cache_read and cache_write if available
+  # - cost.input and cost.output are required, cache costs are optional
+  
+  # Model IDs / Идентификаторы моделей:
+  # - Preserve full provider/model format in "id" field
+  # - Use simple model name (without provider) as dictionary key where appropriate
+  # - Handle duplicate model names across providers gracefully
+  # - For Requesty: use "provider/model" format in dictionary keys
+  
+  # Capabilities Detection / Определение возможностей:
+  # - attachment: true if model supports file/image inputs
+  # - reasoning: true if "reasoning" in supported_parameters or capabilities
+  # - temperature: check for temperature control in supported_parameters
+  # - tool_call: true if "tools" in supported_parameters or supports_computer_use
+  
+  # Modalities / Модальности:
+  # - input: array of ["text"] and optionally "image"
+  # - output: typically ["text"] for most models
+  # - Add "image" to input if vision/file support detected
+  # - Keep output modalities as provided or default to ["text"]
+
+# ============================================================================
+# FORBIDDEN ACTIONS / ЗАПРЕЩЁННЫЕ ДЕЙСТВИЯ
+# ============================================================================
+
+forbidden:
+  # DO NOT / НЕ ДЕЛАЙТЕ:
+  # - Modify LICENSE file
+  # - Change open_code_config_schema.json without permission
+  # - Add external dependencies (pip packages)
+  # - Break existing API interfaces
+  # - Remove or rename public functions without strong reason
+  # - Commit sensitive data or API keys
+  # - Change JSON file encodings (always use UTF-8)
+  # - Modify .gitignore to commit build artifacts
+  # - Reformat entire files when making small changes
+  # - Add unnecessary complexity to simple transformations
+
+# ============================================================================
+# EXAMPLES / ПРИМЕРЫ
+# ============================================================================
+
+examples:
+  # Adding a new transformer:
+  # - Follow the pattern in openrouter_model_transformer.py
+  # - Create both *_transformer.py and transform_*.py files
+  # - Test with actual provider data
+  # - Update README.md with usage instructions
+  
+  # Modifying an existing transformer:
+  # - Preserve the function signature
+  # - Maintain backward compatibility
+  # - Test with existing input files
+  # - Verify output schema compliance
+  
+  # Adding a new capability:
+  # - Check if it's in the OpenCode schema
+  # - Map it correctly from provider data
+  # - Provide a sensible default if missing
+  # - Document the mapping logic
+
+# ============================================================================
+# REMEMBER / ПОМНИТЕ
+# ============================================================================
+
+# This project is about data transformation and standardization:
+# - Input: provider-specific model data (JSON)
+# - Process: Python transformation scripts
+# - Output: OpenCode-compatible model configurations (JSON)
+# 
+# Keep it simple, keep it working, keep it compatible.
+# Делайте просто, делайте работающим, делайте совместимым.
