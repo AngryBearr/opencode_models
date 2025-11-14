@@ -10,17 +10,7 @@ output_file = "./openrouter_models_opencode_ready.json"
 # Example model IDs to include (you can modify this list)
 # Leave as None to include all models
 model_ids = [
-    'z-ai/glm-4.5',
-    'x-ai/grok-code-fast-1',
-    'openai/gpt-5',
-    'openai/gpt-5-mini',
-    'qwen/qwen3-coder',
-    'qwen/qwen3-coder:free',
-    'moonshotai/kimi-k2',
-    'moonshotai/kimi-k2:free',
-    'google/gemini-2.5-pro',
-    'google/gemini-2.5-flash',
-    'mistralai/mistral-medium-3.1'
+    'z-ai/glm-4.5'
 ]
 
 # Transform models

@@ -1,0 +1,2014 @@
+[
+    {
+        "type": "text2text",
+        "name": "gpt-oss-120b",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/openai/gpt-oss-120b",
+        "flavors": [
+            {
+                "model_id": "openai/gpt-oss-120b",
+                "quantization": "fp4",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.15,
+                "output_price_per_million_tokens": 0.6,
+                "tokens_per_second": 40,
+                "input_tps": 136,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "gpt-oss-120b",
+                "model_description": "",
+                "context_window_k": 131,
+                "tags": [
+                    "131K context",
+                    "code",
+                    "JSON mode",
+                    "math",
+                    "reasoning"
+                ],
+                "use_cases": [
+                    "code",
+                    "fine_tune",
+                    "function_calling",
+                    "reasoning"
+                ]
+            }
+        ],
+        "vendor": "openai",
+        "quality": 79,
+        "context_window_k": 131,
+        "size_b": 120,
+        "tags": [
+            "131K context",
+            "code",
+            "JSON mode",
+            "math",
+            "reasoning"
+        ],
+        "use_cases": [
+            "code",
+            "fine_tune",
+            "function_calling",
+            "reasoning"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "MIT License"
+        },
+        "fine_tune": {
+            "model_id": "openai/gpt-oss-120b",
+            "training_price_per_million_tokens": 5,
+            "training_types": [
+                "full"
+            ]
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Kimi-K2-Instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct",
+        "flavors": [
+            {
+                "model_id": "moonshotai/Kimi-K2-Instruct",
+                "quantization": "fp4",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.5,
+                "output_price_per_million_tokens": 2.4,
+                "input_tps": 150,
+                "tokens_per_second": 40,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Kimi-K2-Instruct",
+                "model_description": "",
+                "context_window_k": 131,
+                "tags": [
+                    "131K context"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling"
+                ]
+            }
+        ],
+        "vendor": "moonshotai",
+        "quality": 89,
+        "context_window_k": 131,
+        "size_b": 1026,
+        "tags": [
+            "131K context"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling"
+        ],
+        "license": {
+            "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/LICENSE",
+            "type": "",
+            "name": "mit"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.4,
+                "output_price_per_million_tokens": 1.8,
+                "tokens_per_second": 35,
+                "max_model_len": 262144,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+                "model_description": "",
+                "context_window_k": 262,
+                "tags": [
+                    "262K context",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling",
+                    "context_and_rag"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 89,
+        "context_window_k": 262,
+        "size_b": 480,
+        "tags": [
+            "262K context",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling",
+            "context_and_rag"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Hermes-4-405B",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/NousResearch/Hermes-4-405B",
+        "flavors": [
+            {
+                "model_id": "NousResearch/Hermes-4-405B",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 1,
+                "output_price_per_million_tokens": 3,
+                "tokens_per_second": 20,
+                "input_tps": 37.7,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Hermes-4-405B",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "complex_writing",
+                    "context_and_rag",
+                    "function_calling",
+                    "reasoning",
+                    "summarization"
+                ]
+            }
+        ],
+        "vendor": "NousResearch",
+        "quality": 88,
+        "context_window_k": 128,
+        "size_b": 405,
+        "tags": [
+            "128K context",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "complex_writing",
+            "context_and_rag",
+            "function_calling",
+            "reasoning",
+            "summarization"
+        ],
+        "policy_url": "https://llama.meta.com/llama3_1/use-policy/",
+        "license": {
+            "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE",
+            "type": "",
+            "name": "Llama 3.1 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Hermes-4-70B",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/NousResearch/Hermes-4-70B",
+        "flavors": [
+            {
+                "model_id": "NousResearch/Hermes-4-70B",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.13,
+                "output_price_per_million_tokens": 0.4,
+                "tokens_per_second": 20,
+                "input_tps": 90.3,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Hermes-4-70B",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "complex_writing",
+                    "context_and_rag",
+                    "function_calling",
+                    "reasoning",
+                    "summarization"
+                ]
+            }
+        ],
+        "vendor": "NousResearch",
+        "quality": 86,
+        "context_window_k": 128,
+        "size_b": 70,
+        "tags": [
+            "128K context",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "complex_writing",
+            "context_and_rag",
+            "function_calling",
+            "reasoning",
+            "summarization"
+        ],
+        "policy_url": "https://llama.meta.com/llama3_1/use-policy/",
+        "license": {
+            "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE",
+            "type": "",
+            "name": "Llama 3.1 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "gpt-oss-20b",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/openai/gpt-oss-20b",
+        "flavors": [
+            {
+                "model_id": "openai/gpt-oss-20b",
+                "quantization": "fp4",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.05,
+                "output_price_per_million_tokens": 0.2,
+                "tokens_per_second": 64,
+                "input_tps": 176,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "gpt-oss-20b",
+                "model_description": "",
+                "context_window_k": 131,
+                "tags": [
+                    "131K context",
+                    "code",
+                    "JSON mode",
+                    "math",
+                    "reasoning"
+                ],
+                "use_cases": [
+                    "code",
+                    "fine_tune",
+                    "function_calling",
+                    "reasoning"
+                ]
+            }
+        ],
+        "vendor": "openai",
+        "quality": 74,
+        "context_window_k": 131,
+        "size_b": 20,
+        "tags": [
+            "131K context",
+            "code",
+            "JSON mode",
+            "math",
+            "reasoning"
+        ],
+        "use_cases": [
+            "code",
+            "fine_tune",
+            "function_calling",
+            "reasoning"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "MIT License"
+        },
+        "fine_tune": {
+            "model_id": "openai/gpt-oss-20b",
+            "training_price_per_million_tokens": 2,
+            "training_types": [
+                "full"
+            ]
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "GLM-4.5",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/zai-org/GLM-4.5",
+        "flavors": [
+            {
+                "model_id": "zai-org/GLM-4.5",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.6,
+                "output_price_per_million_tokens": 2.2,
+                "tokens_per_second": 30,
+                "input_tps": 83,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "GLM-4.5",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "code",
+                    "JSON mode",
+                    "math",
+                    "reasoning"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling",
+                    "reasoning"
+                ]
+            }
+        ],
+        "vendor": "zai-org",
+        "quality": 84,
+        "context_window_k": 128,
+        "size_b": 358,
+        "tags": [
+            "128K context",
+            "code",
+            "JSON mode",
+            "math",
+            "reasoning"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling",
+            "reasoning"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/mit.md",
+            "type": "",
+            "name": "MIT License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "GLM-4.5-Air",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/zai-org/GLM-4.5-Air",
+        "flavors": [
+            {
+                "model_id": "zai-org/GLM-4.5-Air",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.2,
+                "output_price_per_million_tokens": 1.2,
+                "tokens_per_second": 25,
+                "input_tps": 45,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "GLM-4.5-Air",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "code",
+                    "JSON mode",
+                    "math",
+                    "reasoning"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling",
+                    "reasoning"
+                ]
+            }
+        ],
+        "vendor": "zai-org",
+        "quality": 82,
+        "context_window_k": 128,
+        "size_b": 111,
+        "tags": [
+            "128K context",
+            "code",
+            "JSON mode",
+            "math",
+            "reasoning"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling",
+            "reasoning"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/mit.md",
+            "type": "",
+            "name": "MIT License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "DeepSeek-R1-0528",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528",
+        "flavors": [
+            {
+                "model_id": "deepseek-ai/DeepSeek-R1-0528",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.8,
+                "output_price_per_million_tokens": 2.4,
+                "input_tps": 35,
+                "tokens_per_second": 20,
+                "context_window_k": 163,
+                "max_model_len": 163840,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "DeepSeek-R1-0528",
+                "model_description": "",
+                "tags": [
+                    "164K context"
+                ],
+                "use_cases": [
+                    "code",
+                    "reasoning",
+                    "function_calling"
+                ]
+            },
+            {
+                "model_id": "deepseek-ai/DeepSeek-R1-0528-fast",
+                "quantization": "fp4",
+                "label": "fast",
+                "input_price_per_million_tokens": 2,
+                "output_price_per_million_tokens": 6,
+                "input_tps": 200,
+                "tokens_per_second": 120,
+                "context_window_k": 32,
+                "use_cases": [
+                    "code",
+                    "reasoning"
+                ],
+                "max_model_len": 32768,
+                "regions": [
+                    {
+                        "country_code": "US",
+                        "name": "us-central1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "DeepSeek-R1-0528 (fast)",
+                "model_description": "",
+                "tags": [
+                    "164K context"
+                ]
+            }
+        ],
+        "vendor": "deepseek",
+        "quality": 91,
+        "context_window_k": 32,
+        "size_b": 685,
+        "tags": [
+            "164K context"
+        ],
+        "use_cases": [
+            "code",
+            "reasoning",
+            "function_calling"
+        ],
+        "license": {
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528/blob/main/LICENSE",
+            "type": "",
+            "name": "MIT License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen3-235B-A22B-Thinking-2507",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.2,
+                "output_price_per_million_tokens": 0.8,
+                "tokens_per_second": 27,
+                "max_model_len": 262144,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-235B-A22B-Thinking-2507",
+                "model_description": "",
+                "context_window_k": 262,
+                "tags": [
+                    "262K context",
+                    "reasoning",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "reasoning",
+                    "function_calling",
+                    "context_and_rag"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 93,
+        "context_window_k": 262,
+        "size_b": 235,
+        "tags": [
+            "262K context",
+            "reasoning",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "reasoning",
+            "function_calling",
+            "context_and_rag"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen3-235B-A22B-Instruct-2507",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.2,
+                "output_price_per_million_tokens": 0.6,
+                "tokens_per_second": 27,
+                "max_model_len": 262144,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-235B-A22B-Instruct-2507",
+                "model_description": "",
+                "context_window_k": 262,
+                "tags": [
+                    "262K context",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling",
+                    "context_and_rag"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 92,
+        "context_window_k": 262,
+        "size_b": 235,
+        "tags": [
+            "262K context",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling",
+            "context_and_rag"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen3-30B-A3B-Thinking-2507",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.1,
+                "output_price_per_million_tokens": 0.3,
+                "tokens_per_second": 56,
+                "max_model_len": 262144,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-30B-A3B-Thinking-2507",
+                "model_description": "",
+                "context_window_k": 262,
+                "tags": [
+                    "262K context",
+                    "reasoning",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "reasoning",
+                    "function_calling",
+                    "context_and_rag"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 85,
+        "context_window_k": 262,
+        "size_b": 30.5,
+        "tags": [
+            "262K context",
+            "reasoning",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "reasoning",
+            "function_calling",
+            "context_and_rag"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen3-30B-A3B-Instruct-2507",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.1,
+                "output_price_per_million_tokens": 0.3,
+                "tokens_per_second": 70,
+                "max_model_len": 262144,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-30B-A3B-Instruct-2507",
+                "model_description": "",
+                "context_window_k": 262,
+                "tags": [
+                    "262K context",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling",
+                    "context_and_rag"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 85,
+        "context_window_k": 262,
+        "size_b": 30.5,
+        "tags": [
+            "262K context",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling",
+            "context_and_rag"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen3-Coder-30B-A3B-Instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.1,
+                "output_price_per_million_tokens": 0.3,
+                "tokens_per_second": 60,
+                "max_model_len": 262144,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-Coder-30B-A3B-Instruct",
+                "model_description": "",
+                "context_window_k": 262,
+                "tags": [
+                    "262K context",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "function_calling",
+                    "context_and_rag"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 85,
+        "context_window_k": 262,
+        "size_b": 30.5,
+        "tags": [
+            "262K context",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "function_calling",
+            "context_and_rag"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen3-32B",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-32B",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-32B",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.1,
+                "output_price_per_million_tokens": 0.3,
+                "tokens_per_second": 23,
+                "max_model_len": 40960,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-32B",
+                "model_description": "",
+                "context_window_k": 41,
+                "tags": [
+                    "41K context",
+                    "reasoning",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "reasoning",
+                    "function_calling",
+                    "context_and_rag",
+                    "fine_tune"
+                ]
+            },
+            {
+                "model_id": "Qwen/Qwen3-32B-fast",
+                "quantization": "fp8",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.2,
+                "output_price_per_million_tokens": 0.6,
+                "tokens_per_second": 110,
+                "max_model_len": 40960,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen3-32B (fast)",
+                "model_description": "",
+                "context_window_k": 41,
+                "tags": [
+                    "41K context",
+                    "reasoning",
+                    "code",
+                    "math",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code",
+                    "reasoning",
+                    "function_calling",
+                    "context_and_rag",
+                    "fine_tune"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 88,
+        "context_window_k": 41,
+        "size_b": 32.8,
+        "tags": [
+            "41K context",
+            "reasoning",
+            "code",
+            "math",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code",
+            "reasoning",
+            "function_calling",
+            "context_and_rag",
+            "fine_tune"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        },
+        "fine_tune": {
+            "model_id": "Qwen/Qwen3-32B",
+            "training_price_per_million_tokens": 2.8,
+            "training_types": [
+                "lora",
+                "full"
+            ]
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Llama-3_1-Nemotron-Ultra-253B-v1",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/nvidia/Llama-3_1-Nemotron-Ultra-253B-v1",
+        "flavors": [
+            {
+                "model_id": "nvidia/Llama-3_1-Nemotron-Ultra-253B-v1",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.6,
+                "output_price_per_million_tokens": 1.8,
+                "tokens_per_second": 25,
+                "input_tps": 50,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Llama-3_1-Nemotron-Ultra-253B-v1",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "summarization",
+                    "context_and_rag",
+                    "code",
+                    "reasoning",
+                    "complex_writing"
+                ]
+            }
+        ],
+        "vendor": "nvidia",
+        "quality": 89,
+        "context_window_k": 128,
+        "size_b": 253,
+        "tags": [
+            "128K context",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "summarization",
+            "context_and_rag",
+            "code",
+            "reasoning",
+            "complex_writing"
+        ],
+        "policy_url": "https://llama.meta.com/llama3_1/use-policy/",
+        "license": {
+            "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+            "type": "",
+            "name": "nvidia-open-model-license"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "DeepSeek-V3-0324",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/deepseek-ai/DeepSeek-V3-0324",
+        "flavors": [
+            {
+                "model_id": "deepseek-ai/DeepSeek-V3-0324",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.5,
+                "output_price_per_million_tokens": 1.5,
+                "input_tps": 35,
+                "tokens_per_second": 25,
+                "max_model_len": 163840,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "DeepSeek-V3-0324",
+                "model_description": "",
+                "context_window_k": 32,
+                "tags": [
+                    "128K context"
+                ],
+                "use_cases": [
+                    "function_calling",
+                    "code"
+                ]
+            },
+            {
+                "model_id": "deepseek-ai/DeepSeek-V3-0324-fast",
+                "quantization": "fp4",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.75,
+                "output_price_per_million_tokens": 2.25,
+                "input_tps": 200,
+                "tokens_per_second": 120,
+                "context_window_k": 32,
+                "use_cases": [
+                    "code"
+                ],
+                "max_model_len": 32768,
+                "regions": [
+                    {
+                        "country_code": "US",
+                        "name": "us-central1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "DeepSeek-V3-0324 (fast)",
+                "model_description": "",
+                "tags": [
+                    "128K context"
+                ]
+            }
+        ],
+        "vendor": "deepseek",
+        "quality": 87,
+        "context_window_k": 32,
+        "size_b": 685,
+        "tags": [
+            "128K context"
+        ],
+        "use_cases": [
+            "function_calling",
+            "code"
+        ],
+        "license": {
+            "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3/blob/main/LICENSE-MODEL",
+            "type": "",
+            "name": "DeepSeek License"
+        },
+        "fine_tune": {
+            "model_id": "deepseek-ai/DeepSeek-V3-0324",
+            "training_price_per_million_tokens": 9.5,
+            "training_types": [
+                "full"
+            ]
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Llama-3.3-70B-Instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+        "flavors": [
+            {
+                "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.13,
+                "output_price_per_million_tokens": 0.4,
+                "tokens_per_second": 25,
+                "input_tps": 65.59,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Llama-3.3-70B-Instruct",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context"
+                ],
+                "use_cases": [
+                    "summarization",
+                    "context_and_rag",
+                    "code",
+                    "function_calling"
+                ]
+            },
+            {
+                "model_id": "meta-llama/Llama-3.3-70B-Instruct-fast",
+                "quantization": "fp8",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.25,
+                "output_price_per_million_tokens": 0.75,
+                "tokens_per_second": 120,
+                "input_tps": 169.6666667,
+                "supports_lora_adapters": true,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Llama-3.3-70B-Instruct (fast)",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context"
+                ],
+                "use_cases": [
+                    "summarization",
+                    "context_and_rag",
+                    "code",
+                    "function_calling"
+                ]
+            }
+        ],
+        "vendor": "meta",
+        "quality": 86,
+        "context_window_k": 128,
+        "size_b": 70.6,
+        "tags": [
+            "128K context"
+        ],
+        "use_cases": [
+            "summarization",
+            "context_and_rag",
+            "code",
+            "function_calling"
+        ],
+        "policy_url": "https://llama.meta.com/llama3_1/use-policy/",
+        "license": {
+            "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE",
+            "type": "",
+            "name": "Llama 3.3 License"
+        },
+        "fine_tune": {
+            "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+            "training_price_per_million_tokens": 2.8,
+            "training_types": [
+                "lora",
+                "full"
+            ]
+        }
+    },
+    {
+        "type": "image2text",
+        "name": "Gemma-3-27b-it",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/google/gemma-3-27b-it",
+        "flavors": [
+            {
+                "model_id": "google/gemma-3-27b-it-fast",
+                "quantization": "fp8",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.2,
+                "output_price_per_million_tokens": 0.6,
+                "tokens_per_second": 55,
+                "input_tps": 249.6875,
+                "max_model_len": 110000,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "image2text",
+                "model_name": "Gemma-3-27b-it (fast)",
+                "model_description": "",
+                "context_window_k": 110,
+                "tags": [
+                    "131K context"
+                ],
+                "use_cases": []
+            },
+            {
+                "model_id": "google/gemma-3-27b-it",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.1,
+                "output_price_per_million_tokens": 0.3,
+                "tokens_per_second": 20,
+                "input_tps": 72.21875,
+                "max_model_len": 110000,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "image2text",
+                "model_name": "Gemma-3-27b-it",
+                "model_description": "",
+                "context_window_k": 110,
+                "tags": [
+                    "131K context"
+                ],
+                "use_cases": []
+            }
+        ],
+        "vendor": "google",
+        "quality": 79,
+        "context_window_k": 110,
+        "size_b": 27,
+        "tags": [
+            "131K context"
+        ],
+        "use_cases": [],
+        "policy_url": "https://ai.google.dev/gemma/terms",
+        "license": {
+            "url": "https://ai.google.dev/gemma/terms",
+            "type": "",
+            "name": "Gemma License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Meta-Llama-3.1-8B-Instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/meta-llama/Meta-Llama-3.1-8B-Instruct",
+        "flavors": [
+            {
+                "model_id": "meta-llama/Meta-Llama-3.1-8B-Instruct-fast",
+                "quantization": "fp8",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.03,
+                "output_price_per_million_tokens": 0.09,
+                "tokens_per_second": 155,
+                "input_tps": 477.4375,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Meta-Llama-3.1-8B-Instruct (fast)",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "small",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "summarization",
+                    "context_and_rag",
+                    "fast_and_cost_efficient",
+                    "function_calling"
+                ]
+            },
+            {
+                "model_id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.02,
+                "output_price_per_million_tokens": 0.06,
+                "tokens_per_second": 30,
+                "input_tps": 137.8828125,
+                "supports_lora_adapters": true,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Meta-Llama-3.1-8B-Instruct",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context",
+                    "small",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "summarization",
+                    "context_and_rag",
+                    "fast_and_cost_efficient",
+                    "function_calling"
+                ]
+            }
+        ],
+        "vendor": "meta",
+        "quality": 73,
+        "context_window_k": 128,
+        "size_b": 8.03,
+        "tags": [
+            "128K context",
+            "small",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "summarization",
+            "context_and_rag",
+            "fast_and_cost_efficient",
+            "function_calling"
+        ],
+        "policy_url": "https://llama.meta.com/llama3_1/use-policy/",
+        "license": {
+            "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE",
+            "type": "",
+            "name": "Llama 3.1 License"
+        },
+        "fine_tune": {
+            "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+            "training_price_per_million_tokens": 0.4,
+            "training_types": [
+                "lora",
+                "full"
+            ]
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Qwen2.5-Coder-7B",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen2.5-Coder-7B-fast",
+                "quantization": "fp8",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.03,
+                "output_price_per_million_tokens": 0.09,
+                "tokens_per_second": 125,
+                "input_tps": 274.5,
+                "max_model_len": 32768,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Qwen2.5-Coder-7B (fast)",
+                "model_description": "",
+                "context_window_k": 32,
+                "tags": [
+                    "32K context",
+                    "JSON mode"
+                ],
+                "use_cases": [
+                    "code"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 74,
+        "context_window_k": 32,
+        "size_b": 7.62,
+        "tags": [
+            "32K context",
+            "JSON mode"
+        ],
+        "use_cases": [
+            "code"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "image2text",
+        "name": "Qwen2.5-VL-72B-Instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen2.5-VL-72B-Instruct",
+                "quantization": "fp8",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.25,
+                "output_price_per_million_tokens": 0.75,
+                "tokens_per_second": 20,
+                "max_model_len": 32000,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "image2text",
+                "model_name": "Qwen2.5-VL-72B-Instruct",
+                "model_description": "",
+                "context_window_k": 32,
+                "tags": [],
+                "use_cases": []
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 73,
+        "context_window_k": 32,
+        "size_b": 72,
+        "tags": [],
+        "use_cases": [],
+        "license": {
+            "url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct/blob/main/LICENSE",
+            "type": "",
+            "name": "Qwen License"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Gemma-2-2b-it",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/google/gemma-2-2b-it",
+        "flavors": [
+            {
+                "model_id": "google/gemma-2-2b-it",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.02,
+                "output_price_per_million_tokens": 0.06,
+                "tokens_per_second": 80,
+                "supports_lora_adapters": true,
+                "max_model_len": 8192,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Gemma-2-2b-it",
+                "model_description": "",
+                "context_window_k": 8,
+                "tags": [
+                    "8K context"
+                ],
+                "use_cases": [
+                    "fast_and_cost_efficient"
+                ]
+            }
+        ],
+        "vendor": "google",
+        "quality": 51.3,
+        "context_window_k": 8,
+        "size_b": 2.61,
+        "tags": [
+            "8K context"
+        ],
+        "use_cases": [
+            "fast_and_cost_efficient"
+        ],
+        "policy_url": "https://ai.google.dev/gemma/terms",
+        "license": {
+            "url": "https://ai.google.dev/gemma/terms",
+            "type": "",
+            "name": "Gemma"
+        }
+    },
+    {
+        "type": "text2text",
+        "name": "Gemma-2-9b-it",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/google/gemma-2-9b-it",
+        "flavors": [
+            {
+                "model_id": "google/gemma-2-9b-it-fast",
+                "quantization": "fp8",
+                "label": "fast",
+                "input_price_per_million_tokens": 0.03,
+                "output_price_per_million_tokens": 0.09,
+                "tokens_per_second": 90,
+                "input_tps": 443.1875,
+                "max_model_len": 8192,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "text2text",
+                "model_name": "Gemma-2-9b-it (fast)",
+                "model_description": "",
+                "context_window_k": 8,
+                "tags": [
+                    "8K context"
+                ],
+                "use_cases": [
+                    "fast_and_cost_efficient"
+                ]
+            }
+        ],
+        "vendor": "google",
+        "quality": 73,
+        "context_window_k": 8,
+        "size_b": 9.24,
+        "tags": [
+            "8K context"
+        ],
+        "use_cases": [
+            "fast_and_cost_efficient"
+        ],
+        "policy_url": "https://ai.google.dev/gemma/terms",
+        "license": {
+            "url": "https://ai.google.dev/gemma/terms",
+            "type": "",
+            "name": "Gemma"
+        }
+    },
+    {
+        "type": "guard",
+        "name": "Meta-Llama-Guard-3-8B",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/meta-llama/Llama-Guard-3-8B",
+        "flavors": [
+            {
+                "model_id": "meta-llama/Llama-Guard-3-8B",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.02,
+                "output_price_per_million_tokens": 0.06,
+                "tokens_per_second": 118,
+                "input_tps": 224.0625,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "guard",
+                "model_name": "Meta-Llama-Guard-3-8B",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context"
+                ],
+                "use_cases": [
+                    "guardrails"
+                ]
+            }
+        ],
+        "vendor": "meta",
+        "context_window_k": 128,
+        "size_b": 8,
+        "tags": [
+            "128K context"
+        ],
+        "use_cases": [
+            "guardrails"
+        ],
+        "policy_url": "https://llama.meta.com/llama3_1/use-policy/",
+        "license": {
+            "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE",
+            "type": "",
+            "name": "Llama 3.1 License"
+        }
+    },
+    {
+        "type": "embedding",
+        "name": "bge-multilingual-gemma2",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/BAAI/bge-multilingual-gemma2",
+        "flavors": [
+            {
+                "model_id": "BAAI/bge-multilingual-gemma2",
+                "label": "cheap",
+                "price_per_million_tokens": 0,
+                "input_price_per_million_tokens": 0.01,
+                "output_price_per_million_tokens": 0,
+                "tokens_per_second": 0,
+                "max_model_len": 8192,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "embedding",
+                "model_name": "bge-multilingual-gemma2",
+                "model_description": "",
+                "context_window_k": 8,
+                "tags": [
+                    "8K context"
+                ],
+                "use_cases": [
+                    "classification",
+                    "multilingual"
+                ]
+            }
+        ],
+        "vendor": "BAAI",
+        "quality": 58,
+        "context_window_k": 8,
+        "size_b": 9.2,
+        "embedding_dimensions": 3584,
+        "tags": [
+            "8K context"
+        ],
+        "use_cases": [
+            "classification",
+            "multilingual"
+        ],
+        "policy_url": "https://ai.google.dev/gemma/terms",
+        "license": {
+            "url": "https://ai.google.dev/gemma/terms",
+            "type": "",
+            "name": "Gemma License"
+        }
+    },
+    {
+        "type": "embedding",
+        "name": "BGE-ICL",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/BAAI/bge-en-icl",
+        "flavors": [
+            {
+                "model_id": "BAAI/bge-en-icl",
+                "label": "cheap",
+                "price_per_million_tokens": 0,
+                "input_price_per_million_tokens": 0.01,
+                "output_price_per_million_tokens": 0,
+                "tokens_per_second": 0,
+                "max_model_len": 32768,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "embedding",
+                "model_name": "BGE-ICL",
+                "model_description": "",
+                "context_window_k": 32,
+                "tags": [
+                    "32K context"
+                ],
+                "use_cases": [
+                    "classification",
+                    "clustering",
+                    "retrieval"
+                ]
+            }
+        ],
+        "vendor": "BAAI",
+        "quality": 60,
+        "context_window_k": 32,
+        "size_b": 7.11,
+        "embedding_dimensions": 4096,
+        "tags": [
+            "32K context"
+        ],
+        "use_cases": [
+            "classification",
+            "clustering",
+            "retrieval"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "embedding",
+        "name": "e5-mistral-7b-instruct",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/intfloat/e5-mistral-7b-instruct",
+        "flavors": [
+            {
+                "model_id": "intfloat/e5-mistral-7b-instruct",
+                "label": "cheap",
+                "price_per_million_tokens": 0,
+                "input_price_per_million_tokens": 0.01,
+                "output_price_per_million_tokens": 0,
+                "tokens_per_second": 0,
+                "max_model_len": 32768,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "embedding",
+                "model_name": "e5-mistral-7b-instruct",
+                "model_description": "",
+                "context_window_k": 32,
+                "tags": [
+                    "32K context"
+                ],
+                "use_cases": [
+                    "pair classification",
+                    "reranking",
+                    "multilabel classification"
+                ]
+            }
+        ],
+        "vendor": "intfloat",
+        "quality": 61,
+        "context_window_k": 32,
+        "size_b": 7.11,
+        "embedding_dimensions": 4096,
+        "tags": [
+            "32K context"
+        ],
+        "use_cases": [
+            "pair classification",
+            "reranking",
+            "multilabel classification"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/mit.md",
+            "type": "",
+            "name": "MIT License"
+        }
+    },
+    {
+        "type": "embedding",
+        "name": "Qwen3-Embedding-8B",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/Qwen/Qwen3-Embedding-8B",
+        "flavors": [
+            {
+                "model_id": "Qwen/Qwen3-Embedding-8B",
+                "label": "cheap",
+                "price_per_million_tokens": 0,
+                "input_price_per_million_tokens": 0.01,
+                "output_price_per_million_tokens": 0,
+                "tokens_per_second": 0,
+                "max_model_len": 40960,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "embedding",
+                "model_name": "Qwen3-Embedding-8B",
+                "model_description": "",
+                "context_window_k": 41,
+                "tags": [
+                    "32K context"
+                ],
+                "use_cases": [
+                    "pair classification",
+                    "reranking",
+                    "multilabel classification",
+                    "multilingual",
+                    "classification",
+                    "clustering",
+                    "retrieval"
+                ]
+            }
+        ],
+        "vendor": "Qwen",
+        "quality": 71,
+        "context_window_k": 41,
+        "size_b": 8,
+        "embedding_dimensions": 4096,
+        "tags": [
+            "32K context"
+        ],
+        "use_cases": [
+            "pair classification",
+            "reranking",
+            "multilabel classification",
+            "multilingual",
+            "classification",
+            "clustering",
+            "retrieval"
+        ],
+        "license": {
+            "url": "https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2image",
+        "name": "FLUX.1-schnell",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "flavors": [
+            {
+                "model_id": "black-forest-labs/flux-schnell",
+                "label": "cheap",
+                "price_per_image": 0.0013,
+                "price_per_image_with_lora": 0.01,
+                "performance_estimates": {
+                    "min_generation": 1.0479640028430703,
+                    "image_tps": 4392400
+                },
+                "defaults": {
+                    "num_inference_steps": 4
+                },
+                "parameter_constraints": {
+                    "num_inference_steps": {
+                        "min_value": 1,
+                        "max_value": 16
+                    }
+                },
+                "model_type": "text2image",
+                "model_name": "FLUX.1-schnell",
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "tags": [],
+                "use_cases": []
+            }
+        ],
+        "vendor": "Black Forest Labs",
+        "size_b": 12,
+        "tags": [],
+        "use_cases": [],
+        "license": {
+            "url": "https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-schnell",
+            "type": "",
+            "name": "Apache 2.0 License"
+        }
+    },
+    {
+        "type": "text2image",
+        "name": "FLUX.1-dev",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+        "flavors": [
+            {
+                "model_id": "black-forest-labs/flux-dev",
+                "label": "cheap",
+                "price_per_image": 0.007,
+                "price_per_image_with_lora": 0.02,
+                "performance_estimates": {
+                    "min_generation": 0.5487537736644494,
+                    "image_tps": 3682790
+                },
+                "defaults": {
+                    "num_inference_steps": 28
+                },
+                "parameter_constraints": {
+                    "num_inference_steps": {
+                        "min_value": 1,
+                        "max_value": 64
+                    }
+                },
+                "model_type": "text2image",
+                "model_name": "FLUX.1-dev",
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "tags": [],
+                "use_cases": []
+            }
+        ],
+        "vendor": "Black Forest Labs",
+        "size_b": 12,
+        "tags": [],
+        "use_cases": []
+    },
+    {
+        "type": "image2text",
+        "name": "Nemotron-Nano-V2-12b",
+        "status": "active",
+        "logo_url": "",
+        "huggingface_url": "",
+        "flavors": [
+            {
+                "model_id": "nvidia/Nemotron-Nano-V2-12b",
+                "quantization": "bf16",
+                "label": "cheap",
+                "input_price_per_million_tokens": 0.07,
+                "output_price_per_million_tokens": 0.2,
+                "tokens_per_second": 70,
+                "max_model_len": 131072,
+                "regions": [
+                    {
+                        "country_code": "FI",
+                        "name": "eu-north1"
+                    }
+                ],
+                "model_type": "image2text",
+                "model_name": "Nemotron-Nano-V2-12b",
+                "model_description": "",
+                "context_window_k": 128,
+                "tags": [
+                    "128K context"
+                ],
+                "use_cases": [
+                    "video",
+                    "reasoning"
+                ]
+            }
+        ],
+        "vendor": "nvidia",
+        "quality": 0,
+        "context_window_k": 128,
+        "size_b": 12,
+        "tags": [
+            "128K context"
+        ],
+        "use_cases": [
+            "video",
+            "reasoning"
+        ],
+        "license": {
+            "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+            "type": "",
+            "name": "nvidia-open-model-license"
+        }
+    }
+]
