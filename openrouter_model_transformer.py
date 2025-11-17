@@ -116,7 +116,7 @@ def transform_models(input_json_path, model_ids=None):
                     or model.get('context_length')
                     or 0
                 ),
-                "output": endpoint.get('max_completion_tokens', 0) or 0
+                "output": model.get('max_completion_tokens') or model.get('top_provider', {}).get('max_completion_tokens') or endpoint.get('max_completion_tokens', 0) or 0
             },
             "modalities": modalities
         }
