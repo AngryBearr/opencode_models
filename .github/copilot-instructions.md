@@ -14,12 +14,13 @@
 
 ## Project Architecture
 
-- **Purpose**: Convert provider-specific model catalogs (currently OpenRouter and Requesty) into a unified OpenCode configuration format described by `open_code_config_schema.json`.
+- **Purpose**: Convert provider-specific model catalogs (OpenRouter, Requesty, Nebius) into a unified OpenCode configuration format described by `open_code_config_schema.json`.
 - **Core transformers**:
   - `openrouter_model_transformer.py`: Implements `transform_models()` and `save_transformed_models()` for OpenRouter JSON lists.
   - `requesty_model_transformer.py`: Implements `transform_requesty_models()` and `save_transformed_models()` for Requesty JSON lists.
+  - `nebius_model_transformer.py`: Implements `transform_nebius_models()` and `save_transformed_models()` for Nebius JSON lists.
 - **Scripts / entrypoints**:
-  - `transform_openrouter_models.py` and `transform_requesty_models.py`: Example scripts wiring input list JSON files to the transformers and writing `*_opencode_ready.json`.
+  - `transform_openrouter_models.py`, `transform_requesty_models.py`, `transform_nebius_models.py`: Example scripts wiring input list JSON files to the transformers and writing `*_opencode_ready.json`.
   - Each transformer file is also a CLI (`if __name__ == "__main__"`) and must keep its argument contract.
 - **Examples and docs**:
   - `example_usage.py` shows programmatic usage patterns and expected transformed output.
@@ -28,28 +29,24 @@
 ## Data & Schema Conventions
 
 - **Input format**:
-  - OpenRouter input is a flat list of model dicts, usually from `openrouter_models_list.json`.
-  - Requesty input is a list of model dicts from `requesty_models_list.json`; `model_ids` can be either simple strings or dicts with `provider` / `model` keys (both forms must remain supported).
+  - OpenRouter: Flat list of model dicts, usually from `openrouter_models_list.json`.
+  - Requesty: List of model dicts from `requesty_models_list.json`; `model_ids` can be simple strings or dicts.
+  - Nebius: Can be a flat list or a dict with a `"data"` key containing the list.
 - **Output format**:
   - Transformers return a `dict` mapping a **simple model key** (usually the provider/model slug or last path segment) to a model config object.
   - Output must stay compatible with `open_code_config_schema.json` and the JSON example in `README.md` (`provider.models[model-id]` objects with `id`, `name`, `release_date`, `last_updated`, `attachment`, `reasoning`, `temperature`, `tool_call`, `limit`, `modalities`, `cost`, `options`).
 - **Field mapping patterns** (do not break existing behavior unless explicitly requested):
-  - Dates: OpenRouter uses `created_at` / `updated_at` ISO timestamps; Requesty often only has `updated_at` and reuses it for `release_date`.
-  - Modalities: start from `{ "input": ["text"], "output": ["text"] }` and add `"image"` for vision-capable models (`input_modalities` or `supports_vision`).
+  - Dates: OpenRouter uses `created_at` / `updated_at` ISO timestamps; Requesty often only has `updated_at`; Nebius uses unix timestamps in `created`.
+  - Modalities: start from `{ "input": ["text"], "output": ["text"] }` and add `"image"` for vision-capable models (`input_modalities`, `supports_vision`, or Nebius `modality` string).
   - Capabilities: `attachment`, `reasoning`, `temperature`, `tool_call` flags are derived from provider-specific capability fields / supported parameters.
   - Limits: `limit.context` and `limit.output` come from provider-specific context / max token fields, with safe fallbacks to `0` when absent.
-  - Pricing: OpenRouter prices are per token and must be converted to per-million tokens; Requesty prices in JSON are already per-million.
+  - Pricing: OpenRouter prices are per token and must be converted to per-million tokens; Requesty prices in JSON are already per-million; Nebius prices are per-token and must be converted.
 
 ## Project-Specific Rules
 
 - **Dependencies**: Do not introduce new third-party Python dependencies unless the user explicitly requests it. Prefer Python standard library to stay consistent with the project.
 - **Schema compliance**: Any changes to model transformation output must remain compatible with the OpenCode configuration schema defined in `open_code_config_schema.json` and with the JSON example in `README.md`.
-- **CLI compatibility**: Do not break existing CLI interfaces of:
-  - `openrouter_model_transformer.py`
-  - `requesty_model_transformer.py`
-  - `transform_openrouter_models.py`
-  - `transform_requesty_models.py`  
-  Arguments, exit behavior and printed messages should remain backwards-compatible unless the user explicitly requests otherwise.
+- **CLI compatibility**: Do not break existing CLI interfaces of transformer scripts. Arguments, exit behavior and printed messages should remain backwards-compatible unless the user explicitly requests otherwise.
 - **Behavioral stability**:
   - Preserve existing filtering semantics (e.g. `model_ids` handling and simple ID generation) unless asked to change them.
   - When adding new fields, prefer extending the transformed model objects without renaming or removing existing keys.
@@ -65,16 +62,19 @@
 - **Transform Requesty models via CLI**:
   - `python requesty_model_transformer.py requesty_models_list.json requesty_output.json`
   - `python requesty_model_transformer.py requesty_models_list.json requesty_output.json --models deepinfra/Qwen/Qwen3-Coder-480B-A35B-Instruct`
+- **Transform Nebius models via CLI**:
+  - `python nebius_model_transformer.py nebius_models.list.json nebius_output.json`
 - **Use helper scripts with curated IDs**:
   - `python transform_openrouter_models.py`
   - `python transform_requesty_models.py`
+  - `python transform_nebius_models.py`
 - **Programmatic usage** (pattern to follow in new code):
   - Import and call transformer functions: `from openrouter_model_transformer import transform_models, save_transformed_models`.
   - Use them as in `example_usage.py` to generate and inspect transformed JSON.
 
 ## When Extending the Project
 
-- Follow the pattern from `openrouter_model_transformer.py` / `requesty_model_transformer.py` when adding a new provider:
+- Follow the pattern from existing transformers (`openrouter`, `requesty`, `nebius`) when adding a new provider:
   - Implement a `transform_*_models()` function that returns a dict in the same schema.
   - Implement `save_transformed_models()` mirroring existing helpers.
   - Provide an example script and/or CLI entrypoint consistent with current ones.

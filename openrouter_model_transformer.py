@@ -18,8 +18,10 @@ def transform_models(input_json_path, model_ids=None):
         input_data = json.load(f)
 
     # Extract models from input data (support both list and {"data": [...]})
+    # New OpenRouter dump format always wraps models in a top-level "data" key,
+    # but we keep backward compatibility with the old plain list format.
     if isinstance(input_data, dict):
-        models = input_data.get('data', [])
+        models = input_data.get('data', []) or input_data.get('models', [])
     else:
         models = input_data
     
@@ -53,6 +55,8 @@ def transform_models(input_json_path, model_ids=None):
         name = f"OR_{base_name}" if base_name else ''
 
         # Determine feature support based on supported parameters
+        # New OpenRouter list uses top-level supported_parameters and pricing,
+        # but we keep the endpoint fallback for compatibility with older dumps.
         endpoint = model.get('endpoint', {})
         supported_params = (
             model.get('supported_parameters')
@@ -86,8 +90,12 @@ def transform_models(input_json_path, model_ids=None):
                 updated_date = updated_date
 
         # Determine modalities based on input_modalities (if provided)
+        # In the new format, modalities live under architecture.input_modalities.
+        # We still support the old top-level/input_endpoint form as a fallback.
+        architecture = model.get('architecture') or {}
         input_modalities = (
-            model.get('input_modalities')
+            architecture.get('input_modalities')
+            or model.get('input_modalities')
             or endpoint.get('input_modalities')
             or []
         )
@@ -114,14 +122,22 @@ def transform_models(input_json_path, model_ids=None):
                 "context": (
                     endpoint.get('model', {}).get('context_length')
                     or model.get('context_length')
+                    or model.get('top_provider', {}).get('context_length')
                     or 0
                 ),
-                "output": model.get('max_completion_tokens') or model.get('top_provider', {}).get('max_completion_tokens') or endpoint.get('max_completion_tokens', 0) or 0
+                "output": (
+                    model.get('max_completion_tokens')
+                    or model.get('top_provider', {}).get('max_completion_tokens')
+                    or endpoint.get('max_completion_tokens')
+                    or 0
+                )
             },
             "modalities": modalities
         }
         
         # Add cost information if available (convert to per million tokens)
+        # New list keeps pricing at the top level; we keep the endpoint
+        # fallback for older dumps.
         pricing = model.get('pricing') or endpoint.get('pricing') or {}
         if pricing:
             # Convert per-token pricing to per-million tokens

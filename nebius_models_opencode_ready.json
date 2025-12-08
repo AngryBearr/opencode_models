@@ -1,0 +1,1128 @@
+{
+  "meta-llama/Meta-Llama-3.1-8B-Instruct-fast": {
+    "id": "meta-llama/Meta-Llama-3.1-8B-Instruct-fast",
+    "name": "NB_Meta-Llama-3.1-8B-Instruct (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.03,
+      "output": 0.09,
+      "image": 0.0
+    }
+  },
+  "meta-llama/Meta-Llama-3.1-8B-Instruct": {
+    "id": "meta-llama/Meta-Llama-3.1-8B-Instruct",
+    "name": "NB_Meta-Llama-3.1-8B-Instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.02,
+      "output": 0.06,
+      "image": 0.0
+    }
+  },
+  "meta-llama/Llama-Guard-3-8B": {
+    "id": "meta-llama/Llama-Guard-3-8B",
+    "name": "NB_Meta-Llama-Guard-3-8B",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.02,
+      "output": 0.06,
+      "image": 0.0
+    }
+  },
+  "nvidia/Llama-3_1-Nemotron-Ultra-253B-v1": {
+    "id": "nvidia/Llama-3_1-Nemotron-Ultra-253B-v1",
+    "name": "NB_Llama-3_1-Nemotron-Ultra-253B-v1",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": false,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.6,
+      "output": 1.8,
+      "image": 0.0
+    }
+  },
+  "nvidia/Nemotron-Nano-V2-12b": {
+    "id": "nvidia/Nemotron-Nano-V2-12b",
+    "name": "NB_Nemotron-Nano-V2-12b",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": true,
+    "reasoning": true,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.07,
+      "output": 0.2,
+      "image": 0.0
+    }
+  },
+  "google/gemma-2-2b-it": {
+    "id": "google/gemma-2-2b-it",
+    "name": "NB_Gemma-2-2b-it",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": false,
+    "limit": {
+      "context": 8192,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.02,
+      "output": 0.06,
+      "image": 0.0
+    }
+  },
+  "google/gemma-2-9b-it-fast": {
+    "id": "google/gemma-2-9b-it-fast",
+    "name": "NB_Gemma-2-9b-it (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": false,
+    "limit": {
+      "context": 8192,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.03,
+      "output": 0.09,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen2.5-Coder-7B-fast": {
+    "id": "Qwen/Qwen2.5-Coder-7B-fast",
+    "name": "NB_Qwen2.5-Coder-7B (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": false,
+    "limit": {
+      "context": 32768,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.03,
+      "output": 0.09,
+      "image": 0.0
+    }
+  },
+  "BAAI/bge-en-icl": {
+    "id": "BAAI/bge-en-icl",
+    "name": "NB_BGE-ICL",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 32768,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.01,
+      "output": 0.0,
+      "image": 0.0
+    }
+  },
+  "BAAI/bge-multilingual-gemma2": {
+    "id": "BAAI/bge-multilingual-gemma2",
+    "name": "NB_bge-multilingual-gemma2",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 8192,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.01,
+      "output": 0.0,
+      "image": 0.0
+    }
+  },
+  "intfloat/e5-mistral-7b-instruct": {
+    "id": "intfloat/e5-mistral-7b-instruct",
+    "name": "NB_e5-mistral-7b-instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 32768,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.01,
+      "output": 0.0,
+      "image": 0.0
+    }
+  },
+  "meta-llama/Llama-3.3-70B-Instruct": {
+    "id": "meta-llama/Llama-3.3-70B-Instruct",
+    "name": "NB_Llama-3.3-70B-Instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.13,
+      "output": 0.4,
+      "image": 0.0
+    }
+  },
+  "meta-llama/Llama-3.3-70B-Instruct-fast": {
+    "id": "meta-llama/Llama-3.3-70B-Instruct-fast",
+    "name": "NB_Llama-3.3-70B-Instruct (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.25,
+      "output": 0.75,
+      "image": 0.0
+    }
+  },
+  "deepseek-ai/DeepSeek-R1-0528": {
+    "id": "deepseek-ai/DeepSeek-R1-0528",
+    "name": "NB_DeepSeek-R1-0528",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 163840,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.8,
+      "output": 2.4,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-235B-A22B-Instruct-2507": {
+    "id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+    "name": "NB_Qwen3-235B-A22B-Instruct-2507",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.2,
+      "output": 0.6,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-235B-A22B-Thinking-2507": {
+    "id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+    "name": "NB_Qwen3-235B-A22B-Thinking-2507",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.2,
+      "output": 0.8,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-32B": {
+    "id": "Qwen/Qwen3-32B",
+    "name": "NB_Qwen3-32B",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 40960,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.1,
+      "output": 0.3,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-32B-fast": {
+    "id": "Qwen/Qwen3-32B-fast",
+    "name": "NB_Qwen3-32B (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 40960,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.2,
+      "output": 0.6,
+      "image": 0.0
+    }
+  },
+  "google/gemma-3-27b-it": {
+    "id": "google/gemma-3-27b-it",
+    "name": "NB_Gemma-3-27b-it",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": true,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 110000,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.1,
+      "output": 0.3,
+      "image": 0.0
+    }
+  },
+  "google/gemma-3-27b-it-fast": {
+    "id": "google/gemma-3-27b-it-fast",
+    "name": "NB_Gemma-3-27b-it (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": true,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 110000,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.2,
+      "output": 0.6,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen2.5-VL-72B-Instruct": {
+    "id": "Qwen/Qwen2.5-VL-72B-Instruct",
+    "name": "NB_Qwen2.5-VL-72B-Instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": true,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 32000,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text",
+        "image"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.25,
+      "output": 0.75,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-Embedding-8B": {
+    "id": "Qwen/Qwen3-Embedding-8B",
+    "name": "NB_Qwen3-Embedding-8B",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 40960,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.01,
+      "output": 0.0,
+      "image": 0.0
+    }
+  },
+  "deepseek-ai/DeepSeek-V3-0324": {
+    "id": "deepseek-ai/DeepSeek-V3-0324",
+    "name": "NB_DeepSeek-V3-0324",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 163840,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.5,
+      "output": 1.5,
+      "image": 0.0
+    }
+  },
+  "zai-org/GLM-4.5": {
+    "id": "zai-org/GLM-4.5",
+    "name": "NB_GLM-4.5",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.6,
+      "output": 2.2,
+      "image": 0.0
+    }
+  },
+  "zai-org/GLM-4.5-Air": {
+    "id": "zai-org/GLM-4.5-Air",
+    "name": "NB_GLM-4.5-Air",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.2,
+      "output": 1.2,
+      "image": 0.0
+    }
+  },
+  "openai/gpt-oss-120b": {
+    "id": "openai/gpt-oss-120b",
+    "name": "NB_gpt-oss-120b",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.15,
+      "output": 0.6,
+      "image": 0.0
+    }
+  },
+  "openai/gpt-oss-20b": {
+    "id": "openai/gpt-oss-20b",
+    "name": "NB_gpt-oss-20b",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.05,
+      "output": 0.2,
+      "image": 0.0
+    }
+  },
+  "deepseek-ai/DeepSeek-R1-0528-fast": {
+    "id": "deepseek-ai/DeepSeek-R1-0528-fast",
+    "name": "NB_DeepSeek-R1-0528 (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": false,
+    "limit": {
+      "context": 32768,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 2.0,
+      "output": 6.0,
+      "image": 0.0
+    }
+  },
+  "deepseek-ai/DeepSeek-V3-0324-fast": {
+    "id": "deepseek-ai/DeepSeek-V3-0324-fast",
+    "name": "NB_DeepSeek-V3-0324 (fast)",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": false,
+    "limit": {
+      "context": 32768,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.75,
+      "output": 2.25,
+      "image": 0.0
+    }
+  },
+  "moonshotai/Kimi-K2-Instruct": {
+    "id": "moonshotai/Kimi-K2-Instruct",
+    "name": "NB_Kimi-K2-Instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.5,
+      "output": 2.4,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-30B-A3B-Thinking-2507": {
+    "id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+    "name": "NB_Qwen3-30B-A3B-Thinking-2507",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.1,
+      "output": 0.3,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-30B-A3B-Instruct-2507": {
+    "id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+    "name": "NB_Qwen3-30B-A3B-Instruct-2507",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.1,
+      "output": 0.3,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+    "id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+    "name": "NB_Qwen3-Coder-30B-A3B-Instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.1,
+      "output": 0.3,
+      "image": 0.0
+    }
+  },
+  "Qwen/Qwen3-Coder-480B-A35B-Instruct": {
+    "id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "name": "NB_Qwen/Qwen3-Coder-480B-A35B-Instruct",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.4,
+      "output": 1.8,
+      "image": 0.0
+    }
+  },
+  "NousResearch/Hermes-4-70B": {
+    "id": "NousResearch/Hermes-4-70B",
+    "name": "NB_Hermes-4-70B",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.13,
+      "output": 0.4,
+      "image": 0.0
+    }
+  },
+  "NousResearch/Hermes-4-405B": {
+    "id": "NousResearch/Hermes-4-405B",
+    "name": "NB_Hermes-4-405B",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 1.0,
+      "output": 3.0,
+      "image": 0.0
+    }
+  },
+  "PrimeIntellect/INTELLECT-3": {
+    "id": "PrimeIntellect/INTELLECT-3",
+    "name": "NB_INTELLECT-3",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 131072,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.2,
+      "output": 1.1,
+      "image": 0.0
+    }
+  },
+  "moonshotai/Kimi-K2-Thinking": {
+    "id": "moonshotai/Kimi-K2-Thinking",
+    "name": "NB_Kimi-K2-Thinking",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": true,
+    "temperature": true,
+    "tool_call": true,
+    "limit": {
+      "context": 262144,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.6,
+      "output": 2.5,
+      "image": 0.0
+    }
+  },
+  "black-forest-labs/flux-dev": {
+    "id": "black-forest-labs/flux-dev",
+    "name": "NB_FLUX.1-dev",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 0,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "image"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.0,
+      "output": 0.0,
+      "image": 7000.0
+    }
+  },
+  "black-forest-labs/flux-schnell": {
+    "id": "black-forest-labs/flux-schnell",
+    "name": "NB_FLUX.1-schnell",
+    "release_date": "2025-12-08",
+    "last_updated": "2025-12-08",
+    "attachment": false,
+    "reasoning": false,
+    "temperature": false,
+    "tool_call": false,
+    "limit": {
+      "context": 0,
+      "output": 0
+    },
+    "modalities": {
+      "input": [
+        "text"
+      ],
+      "output": [
+        "text",
+        "image"
+      ]
+    },
+    "options": {},
+    "cost": {
+      "input": 0.0,
+      "output": 0.0,
+      "image": 1300.0
+    }
+  }
+}

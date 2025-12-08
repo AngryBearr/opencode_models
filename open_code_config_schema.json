@@ -46,6 +46,18 @@
           "type": "string",
           "examples": ["<leader>b"]
         },
+        "scrollbar_toggle": {
+          "description": "Toggle session scrollbar\n\ndefault: `none`",
+          "default": "none",
+          "type": "string",
+          "examples": ["none"]
+        },
+        "username_toggle": {
+          "description": "Toggle username visibility\n\ndefault: `none`",
+          "default": "none",
+          "type": "string",
+          "examples": ["none"]
+        },
         "status_view": {
           "description": "View status\n\ndefault: `<leader>s`",
           "default": "<leader>s",
@@ -136,6 +148,12 @@
           "type": "string",
           "examples": ["ctrl+alt+g,end"]
         },
+        "messages_last_user": {
+          "description": "Navigate to last user message\n\ndefault: `none`",
+          "default": "none",
+          "type": "string",
+          "examples": ["none"]
+        },
         "messages_copy": {
           "description": "Copy message\n\ndefault: `<leader>y`",
           "default": "<leader>y",
@@ -159,6 +177,12 @@
           "default": "<leader>h",
           "type": "string",
           "examples": ["<leader>h"]
+        },
+        "tool_details": {
+          "description": "Toggle tool details visibility\n\ndefault: `none`",
+          "default": "none",
+          "type": "string",
+          "examples": ["none"]
         },
         "model_list": {
           "description": "List available models\n\ndefault: `<leader>m`",
@@ -245,16 +269,22 @@
           "examples": ["down"]
         },
         "session_child_cycle": {
-          "description": "Next child session\n\ndefault: `ctrl+right`",
-          "default": "ctrl+right",
+          "description": "Next child session\n\ndefault: `<leader>right`",
+          "default": "<leader>right",
           "type": "string",
-          "examples": ["ctrl+right"]
+          "examples": ["<leader>right"]
         },
         "session_child_cycle_reverse": {
-          "description": "Previous child session\n\ndefault: `ctrl+left`",
-          "default": "ctrl+left",
+          "description": "Previous child session\n\ndefault: `<leader>left`",
+          "default": "<leader>left",
           "type": "string",
-          "examples": ["ctrl+left"]
+          "examples": ["<leader>left"]
+        },
+        "terminal_suspend": {
+          "description": "Suspend terminal\n\ndefault: `ctrl+z`",
+          "default": "ctrl+z",
+          "type": "string",
+          "examples": ["ctrl+z"]
         }
       },
       "additionalProperties": false
@@ -265,9 +295,8 @@
       "properties": {
         "scroll_speed": {
           "description": "TUI scroll speed",
-          "default": 1,
           "type": "number",
-          "minimum": 1
+          "minimum": 0.001
         },
         "scroll_acceleration": {
           "description": "Scroll acceleration settings",
@@ -280,6 +309,11 @@
           },
           "required": ["enabled"],
           "additionalProperties": false
+        },
+        "diff_style": {
+          "description": "Control diff rendering style: 'auto' adapts to terminal width, 'stacked' always shows single column",
+          "type": "string",
+          "enum": ["auto", "stacked"]
         }
       },
       "additionalProperties": false
@@ -344,11 +378,26 @@
       "type": "boolean"
     },
     "autoupdate": {
-      "description": "Automatically update to the latest version",
-      "type": "boolean"
+      "description": "Automatically update to the latest version. Set to true to auto-update, false to disable, or 'notify' to show update notifications",
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string",
+          "const": "notify"
+        }
+      ]
     },
     "disabled_providers": {
       "description": "Disable providers that are loaded automatically",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "enabled_providers": {
+      "description": "When set, ONLY these providers will be enabled. All other providers will be ignored",
       "type": "array",
       "items": {
         "type": "string"
@@ -403,62 +452,32 @@
               "type": "string"
             },
             "mode": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "subagent"
-                },
-                {
-                  "type": "string",
-                  "const": "primary"
-                },
-                {
-                  "type": "string",
-                  "const": "all"
-                }
-              ]
+              "type": "string",
+              "enum": ["subagent", "primary", "all"]
             },
             "color": {
               "description": "Hex color code for the agent (e.g., #FF5733)",
               "type": "string",
               "pattern": "^#[0-9a-fA-F]{6}$"
             },
+            "maxSteps": {
+              "description": "Maximum number of agentic iterations before forcing text-only response",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "permission": {
               "type": "object",
               "properties": {
                 "edit": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "bash": {
                   "anyOf": [
                     {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     },
                     {
                       "type": "object",
@@ -466,71 +485,23 @@
                         "type": "string"
                       },
                       "additionalProperties": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "const": "ask"
-                          },
-                          {
-                            "type": "string",
-                            "const": "allow"
-                          },
-                          {
-                            "type": "string",
-                            "const": "deny"
-                          }
-                        ]
+                        "type": "string",
+                        "enum": ["ask", "allow", "deny"]
                       }
                     }
                   ]
                 },
                 "webfetch": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "doom_loop": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "external_directory": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 }
               },
               "additionalProperties": false
@@ -571,62 +542,32 @@
               "type": "string"
             },
             "mode": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "subagent"
-                },
-                {
-                  "type": "string",
-                  "const": "primary"
-                },
-                {
-                  "type": "string",
-                  "const": "all"
-                }
-              ]
+              "type": "string",
+              "enum": ["subagent", "primary", "all"]
             },
             "color": {
               "description": "Hex color code for the agent (e.g., #FF5733)",
               "type": "string",
               "pattern": "^#[0-9a-fA-F]{6}$"
             },
+            "maxSteps": {
+              "description": "Maximum number of agentic iterations before forcing text-only response",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "permission": {
               "type": "object",
               "properties": {
                 "edit": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "bash": {
                   "anyOf": [
                     {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     },
                     {
                       "type": "object",
@@ -634,71 +575,23 @@
                         "type": "string"
                       },
                       "additionalProperties": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "const": "ask"
-                          },
-                          {
-                            "type": "string",
-                            "const": "allow"
-                          },
-                          {
-                            "type": "string",
-                            "const": "deny"
-                          }
-                        ]
+                        "type": "string",
+                        "enum": ["ask", "allow", "deny"]
                       }
                     }
                   ]
                 },
                 "webfetch": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "doom_loop": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "external_directory": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 }
               },
               "additionalProperties": false
@@ -740,62 +633,32 @@
             "type": "string"
           },
           "mode": {
-            "anyOf": [
-              {
-                "type": "string",
-                "const": "subagent"
-              },
-              {
-                "type": "string",
-                "const": "primary"
-              },
-              {
-                "type": "string",
-                "const": "all"
-              }
-            ]
+            "type": "string",
+            "enum": ["subagent", "primary", "all"]
           },
           "color": {
             "description": "Hex color code for the agent (e.g., #FF5733)",
             "type": "string",
             "pattern": "^#[0-9a-fA-F]{6}$"
           },
+          "maxSteps": {
+            "description": "Maximum number of agentic iterations before forcing text-only response",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
           "permission": {
             "type": "object",
             "properties": {
               "edit": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               },
               "bash": {
                 "anyOf": [
                   {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "const": "ask"
-                      },
-                      {
-                        "type": "string",
-                        "const": "allow"
-                      },
-                      {
-                        "type": "string",
-                        "const": "deny"
-                      }
-                    ]
+                    "type": "string",
+                    "enum": ["ask", "allow", "deny"]
                   },
                   {
                     "type": "object",
@@ -803,71 +666,23 @@
                       "type": "string"
                     },
                     "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     }
                   }
                 ]
               },
               "webfetch": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               },
               "doom_loop": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               },
               "external_directory": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               }
             },
             "additionalProperties": false
@@ -913,62 +728,32 @@
               "type": "string"
             },
             "mode": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "subagent"
-                },
-                {
-                  "type": "string",
-                  "const": "primary"
-                },
-                {
-                  "type": "string",
-                  "const": "all"
-                }
-              ]
+              "type": "string",
+              "enum": ["subagent", "primary", "all"]
             },
             "color": {
               "description": "Hex color code for the agent (e.g., #FF5733)",
               "type": "string",
               "pattern": "^#[0-9a-fA-F]{6}$"
             },
+            "maxSteps": {
+              "description": "Maximum number of agentic iterations before forcing text-only response",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "permission": {
               "type": "object",
               "properties": {
                 "edit": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "bash": {
                   "anyOf": [
                     {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     },
                     {
                       "type": "object",
@@ -976,71 +761,23 @@
                         "type": "string"
                       },
                       "additionalProperties": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "const": "ask"
-                          },
-                          {
-                            "type": "string",
-                            "const": "allow"
-                          },
-                          {
-                            "type": "string",
-                            "const": "deny"
-                          }
-                        ]
+                        "type": "string",
+                        "enum": ["ask", "allow", "deny"]
                       }
                     }
                   ]
                 },
                 "webfetch": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "doom_loop": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "external_directory": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 }
               },
               "additionalProperties": false
@@ -1081,62 +818,32 @@
               "type": "string"
             },
             "mode": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "subagent"
-                },
-                {
-                  "type": "string",
-                  "const": "primary"
-                },
-                {
-                  "type": "string",
-                  "const": "all"
-                }
-              ]
+              "type": "string",
+              "enum": ["subagent", "primary", "all"]
             },
             "color": {
               "description": "Hex color code for the agent (e.g., #FF5733)",
               "type": "string",
               "pattern": "^#[0-9a-fA-F]{6}$"
             },
+            "maxSteps": {
+              "description": "Maximum number of agentic iterations before forcing text-only response",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "permission": {
               "type": "object",
               "properties": {
                 "edit": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "bash": {
                   "anyOf": [
                     {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     },
                     {
                       "type": "object",
@@ -1144,71 +851,23 @@
                         "type": "string"
                       },
                       "additionalProperties": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "const": "ask"
-                          },
-                          {
-                            "type": "string",
-                            "const": "allow"
-                          },
-                          {
-                            "type": "string",
-                            "const": "deny"
-                          }
-                        ]
+                        "type": "string",
+                        "enum": ["ask", "allow", "deny"]
                       }
                     }
                   ]
                 },
                 "webfetch": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "doom_loop": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "external_directory": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 }
               },
               "additionalProperties": false
@@ -1249,62 +908,32 @@
               "type": "string"
             },
             "mode": {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "subagent"
-                },
-                {
-                  "type": "string",
-                  "const": "primary"
-                },
-                {
-                  "type": "string",
-                  "const": "all"
-                }
-              ]
+              "type": "string",
+              "enum": ["subagent", "primary", "all"]
             },
             "color": {
               "description": "Hex color code for the agent (e.g., #FF5733)",
               "type": "string",
               "pattern": "^#[0-9a-fA-F]{6}$"
             },
+            "maxSteps": {
+              "description": "Maximum number of agentic iterations before forcing text-only response",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
             "permission": {
               "type": "object",
               "properties": {
                 "edit": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "bash": {
                   "anyOf": [
                     {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     },
                     {
                       "type": "object",
@@ -1312,71 +941,113 @@
                         "type": "string"
                       },
                       "additionalProperties": {
-                        "anyOf": [
-                          {
-                            "type": "string",
-                            "const": "ask"
-                          },
-                          {
-                            "type": "string",
-                            "const": "allow"
-                          },
-                          {
-                            "type": "string",
-                            "const": "deny"
-                          }
-                        ]
+                        "type": "string",
+                        "enum": ["ask", "allow", "deny"]
                       }
                     }
                   ]
                 },
                 "webfetch": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 },
                 "doom_loop": {
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
+                },
+                "external_directory": {
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": {}
+        },
+        "explore": {
+          "ref": "AgentConfig",
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            },
+            "temperature": {
+              "type": "number"
+            },
+            "top_p": {
+              "type": "number"
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "tools": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "boolean"
+              }
+            },
+            "disable": {
+              "type": "boolean"
+            },
+            "description": {
+              "description": "Description of when to use the agent",
+              "type": "string"
+            },
+            "mode": {
+              "type": "string",
+              "enum": ["subagent", "primary", "all"]
+            },
+            "color": {
+              "description": "Hex color code for the agent (e.g., #FF5733)",
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "maxSteps": {
+              "description": "Maximum number of agentic iterations before forcing text-only response",
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "permission": {
+              "type": "object",
+              "properties": {
+                "edit": {
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
+                },
+                "bash": {
                   "anyOf": [
                     {
                       "type": "string",
-                      "const": "ask"
+                      "enum": ["ask", "allow", "deny"]
                     },
                     {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {
+                        "type": "string",
+                        "enum": ["ask", "allow", "deny"]
+                      }
                     }
                   ]
                 },
+                "webfetch": {
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
+                },
+                "doom_loop": {
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
+                },
                 "external_directory": {
-                  "anyOf": [
-                    {
-                      "type": "string",
-                      "const": "ask"
-                    },
-                    {
-                      "type": "string",
-                      "const": "allow"
-                    },
-                    {
-                      "type": "string",
-                      "const": "deny"
-                    }
-                  ]
+                  "type": "string",
+                  "enum": ["ask", "allow", "deny"]
                 }
               },
               "additionalProperties": false
@@ -1418,62 +1089,32 @@
             "type": "string"
           },
           "mode": {
-            "anyOf": [
-              {
-                "type": "string",
-                "const": "subagent"
-              },
-              {
-                "type": "string",
-                "const": "primary"
-              },
-              {
-                "type": "string",
-                "const": "all"
-              }
-            ]
+            "type": "string",
+            "enum": ["subagent", "primary", "all"]
           },
           "color": {
             "description": "Hex color code for the agent (e.g., #FF5733)",
             "type": "string",
             "pattern": "^#[0-9a-fA-F]{6}$"
           },
+          "maxSteps": {
+            "description": "Maximum number of agentic iterations before forcing text-only response",
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
           "permission": {
             "type": "object",
             "properties": {
               "edit": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               },
               "bash": {
                 "anyOf": [
                   {
-                    "anyOf": [
-                      {
-                        "type": "string",
-                        "const": "ask"
-                      },
-                      {
-                        "type": "string",
-                        "const": "allow"
-                      },
-                      {
-                        "type": "string",
-                        "const": "deny"
-                      }
-                    ]
+                    "type": "string",
+                    "enum": ["ask", "allow", "deny"]
                   },
                   {
                     "type": "object",
@@ -1481,71 +1122,23 @@
                       "type": "string"
                     },
                     "additionalProperties": {
-                      "anyOf": [
-                        {
-                          "type": "string",
-                          "const": "ask"
-                        },
-                        {
-                          "type": "string",
-                          "const": "allow"
-                        },
-                        {
-                          "type": "string",
-                          "const": "deny"
-                        }
-                      ]
+                      "type": "string",
+                      "enum": ["ask", "allow", "deny"]
                     }
                   }
                 ]
               },
               "webfetch": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               },
               "doom_loop": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               },
               "external_directory": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               }
             },
             "additionalProperties": false
@@ -1561,6 +1154,7 @@
         "type": "string"
       },
       "additionalProperties": {
+        "ref": "ProviderConfig",
         "type": "object",
         "properties": {
           "api": {
@@ -1624,6 +1218,25 @@
                     },
                     "cache_write": {
                       "type": "number"
+                    },
+                    "context_over_200k": {
+                      "type": "object",
+                      "properties": {
+                        "input": {
+                          "type": "number"
+                        },
+                        "output": {
+                          "type": "number"
+                        },
+                        "cache_read": {
+                          "type": "number"
+                        },
+                        "cache_write": {
+                          "type": "number"
+                        }
+                      },
+                      "required": ["input", "output"],
+                      "additionalProperties": false
                     }
                   },
                   "required": ["input", "output"],
@@ -1700,6 +1313,18 @@
               "additionalProperties": false
             }
           },
+          "whitelist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "blacklist": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "options": {
             "type": "object",
             "properties": {
@@ -1712,6 +1337,10 @@
               "enterpriseUrl": {
                 "description": "GitHub Enterprise URL for copilot authentication",
                 "type": "string"
+              },
+              "setCacheKey": {
+                "description": "Enable promptCacheKey for this provider (default false)",
+                "type": "boolean"
               },
               "timeout": {
                 "description": "Timeout in milliseconds for requests to this provider. Default is 300000 (5 minutes). Set to false to disable timeout.",
@@ -1811,6 +1440,34 @@
                   "type": "string"
                 }
               },
+              "oauth": {
+                "description": "OAuth authentication configuration for the MCP server. Set to false to disable OAuth auto-detection.",
+                "anyOf": [
+                  {
+                    "ref": "McpOAuthConfig",
+                    "type": "object",
+                    "properties": {
+                      "clientId": {
+                        "description": "OAuth client ID. If not provided, dynamic client registration (RFC 7591) will be attempted.",
+                        "type": "string"
+                      },
+                      "clientSecret": {
+                        "description": "OAuth client secret (if required by the authorization server)",
+                        "type": "string"
+                      },
+                      "scope": {
+                        "description": "OAuth scopes to request during authorization",
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "boolean",
+                    "const": false
+                  }
+                ]
+              },
               "timeout": {
                 "description": "Timeout in ms for fetching tools from the MCP server. Defaults to 5000 (5 seconds) if not specified.",
                 "type": "integer",
@@ -1825,78 +1482,29 @@
       }
     },
     "formatter": {
-      "type": "object",
-      "propertyNames": {
-        "type": "string"
-      },
-      "additionalProperties": {
-        "type": "object",
-        "properties": {
-          "disabled": {
-            "type": "boolean"
-          },
-          "command": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "environment": {
-            "type": "object",
-            "propertyNames": {
-              "type": "string"
-            },
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "extensions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          }
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": false
         },
-        "additionalProperties": false
-      }
-    },
-    "lsp": {
-      "type": "object",
-      "propertyNames": {
-        "type": "string"
-      },
-      "additionalProperties": {
-        "anyOf": [
-          {
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
             "type": "object",
             "properties": {
               "disabled": {
-                "type": "boolean",
-                "const": true
-              }
-            },
-            "required": ["disabled"],
-            "additionalProperties": false
-          },
-          {
-            "type": "object",
-            "properties": {
+                "type": "boolean"
+              },
               "command": {
                 "type": "array",
                 "items": {
                   "type": "string"
                 }
               },
-              "extensions": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "disabled": {
-                "type": "boolean"
-              },
-              "env": {
+              "environment": {
                 "type": "object",
                 "propertyNames": {
                   "type": "string"
@@ -1905,19 +1513,84 @@
                   "type": "string"
                 }
               },
-              "initialization": {
-                "type": "object",
-                "propertyNames": {
+              "extensions": {
+                "type": "array",
+                "items": {
                   "type": "string"
-                },
-                "additionalProperties": {}
+                }
               }
             },
-            "required": ["command"],
             "additionalProperties": false
           }
-        ]
-      }
+        }
+      ]
+    },
+    "lsp": {
+      "anyOf": [
+        {
+          "type": "boolean",
+          "const": false
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "disabled": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": ["disabled"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "command": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "extensions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "disabled": {
+                    "type": "boolean"
+                  },
+                  "env": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "initialization": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  }
+                },
+                "required": ["command"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      ]
     },
     "instructions": {
       "description": "Additional instruction files or patterns to include",
@@ -1936,38 +1609,14 @@
       "type": "object",
       "properties": {
         "edit": {
-          "anyOf": [
-            {
-              "type": "string",
-              "const": "ask"
-            },
-            {
-              "type": "string",
-              "const": "allow"
-            },
-            {
-              "type": "string",
-              "const": "deny"
-            }
-          ]
+          "type": "string",
+          "enum": ["ask", "allow", "deny"]
         },
         "bash": {
           "anyOf": [
             {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "ask"
-                },
-                {
-                  "type": "string",
-                  "const": "allow"
-                },
-                {
-                  "type": "string",
-                  "const": "deny"
-                }
-              ]
+              "type": "string",
+              "enum": ["ask", "allow", "deny"]
             },
             {
               "type": "object",
@@ -1975,71 +1624,23 @@
                 "type": "string"
               },
               "additionalProperties": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "const": "ask"
-                  },
-                  {
-                    "type": "string",
-                    "const": "allow"
-                  },
-                  {
-                    "type": "string",
-                    "const": "deny"
-                  }
-                ]
+                "type": "string",
+                "enum": ["ask", "allow", "deny"]
               }
             }
           ]
         },
         "webfetch": {
-          "anyOf": [
-            {
-              "type": "string",
-              "const": "ask"
-            },
-            {
-              "type": "string",
-              "const": "allow"
-            },
-            {
-              "type": "string",
-              "const": "deny"
-            }
-          ]
+          "type": "string",
+          "enum": ["ask", "allow", "deny"]
         },
         "doom_loop": {
-          "anyOf": [
-            {
-              "type": "string",
-              "const": "ask"
-            },
-            {
-              "type": "string",
-              "const": "allow"
-            },
-            {
-              "type": "string",
-              "const": "deny"
-            }
-          ]
+          "type": "string",
+          "enum": ["ask", "allow", "deny"]
         },
         "external_directory": {
-          "anyOf": [
-            {
-              "type": "string",
-              "const": "ask"
-            },
-            {
-              "type": "string",
-              "const": "allow"
-            },
-            {
-              "type": "string",
-              "const": "deny"
-            }
-          ]
+          "type": "string",
+          "enum": ["ask", "allow", "deny"]
         }
       },
       "additionalProperties": false
@@ -2052,6 +1653,16 @@
       "additionalProperties": {
         "type": "boolean"
       }
+    },
+    "enterprise": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "description": "Enterprise URL",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
     },
     "experimental": {
       "type": "object",
@@ -2124,6 +1735,21 @@
         },
         "disable_paste_summary": {
           "type": "boolean"
+        },
+        "batch_tool": {
+          "description": "Enable the batch tool",
+          "type": "boolean"
+        },
+        "openTelemetry": {
+          "description": "Enable OpenTelemetry spans for AI SDK calls (using the 'experimental_telemetry' flag)",
+          "type": "boolean"
+        },
+        "primary_tools": {
+          "description": "Tools that should only be available to primary agents.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": false
